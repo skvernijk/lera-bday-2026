@@ -944,6 +944,16 @@
       align-self: center;
     }
 
+    .subtle-link.reset-link {
+      color: var(--text-soft);
+      text-decoration: none;
+      margin-top: -2px;
+    }
+
+    .subtle-link.reset-link:hover {
+      color: var(--terracotta-dark);
+    }
+
     /* Нижняя навигация */
     .story-footer {
       position: relative;
@@ -1052,23 +1062,22 @@
     .modal-title {
       font-size: 16px;
       font-weight: 800;
-      line-height: 1.2;
       color: var(--text-main);
     }
 
     .modal-close {
       width: 32px;
       height: 32px;
-      padding: 0;
-      flex-shrink: 0;
       border-radius: 50%;
       border: 1px solid var(--border-soft);
       background: var(--bg-base);
       color: var(--text-main);
+      padding: 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .modal-close svg {
@@ -1100,9 +1109,9 @@
       border-radius: 16px;
       border: 1px solid var(--border-soft);
       display: block;
-      -webkit-touch-callout: default;
       user-select: auto;
       -webkit-user-select: auto;
+      pointer-events: auto;
     }
 
     /* Тост */
@@ -1330,6 +1339,7 @@
               <button class="btn btn-soft" id="buildPosterBtn" type="button">🖼️ Собрать карточку-итог</button>
               <button class="btn btn-primary" id="replyTgBtn" type="button">✈️ Ответить в Telegram</button>
               <button class="subtle-link" id="openTraditionalBtn" type="button">Открыть традиционный формат письма</button>
+              <button class="subtle-link reset-link" id="openResetBtn" type="button">↺ Сбросить и пройти заново</button>
             </div>
           </div>
         </section>
@@ -1349,7 +1359,9 @@
     <div class="modal-sheet">
       <div class="modal-header">
         <div class="modal-title" id="overflowModalTitle">Ого, перебор!</div>
-        <button class="modal-close" id="closeOverflowModal" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="modal-close" id="closeOverflowModal" type="button" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="modal-body" style="white-space: normal;">
         Вообще-то лимит был 3 пункта. Но знаешь что? Для тебя в день рождения не жалко хоть 100. Забирай всё, что отметила, и смело листай дальше!
@@ -1361,13 +1373,36 @@
     </div>
   </div>
 
+  <!-- Модальное окно: Подтверждение сброса -->
+  <div class="modal-overlay center-dialog" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="resetModalTitle">Начать сначала?</div>
+        <button class="modal-close" id="closeResetModal" type="button" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="white-space: normal;">
+        Сбросить заряд автора, открытые главы, выбранный вайб, вердикт и объятия?
+      </div>
+      <div class="modal-footer">
+        <div class="btn-row-2">
+          <button class="btn btn-soft btn-sm" id="cancelResetBtn" type="button">Отмена</button>
+          <button class="btn btn-primary btn-sm" id="confirmResetBtn" type="button">Сбросить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Модальное окно: Традиционный формат -->
   <div class="modal-overlay" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
       <div class="modal-header">
         <div class="modal-title" id="letterModalTitle">Традиционный формат</div>
-        <button class="modal-close" id="closeLetterModal" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="modal-close" id="closeLetterModal" type="button" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="modal-body" id="letterModalBody"></div>
       <div class="modal-footer">
@@ -1382,13 +1417,18 @@
       <div class="modal-handle"></div>
       <div class="modal-header">
         <div class="modal-title" id="posterModalTitle">Карточка-итог 2026</div>
-        <button class="modal-close" id="closePosterModal" type="button" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="modal-close" id="closePosterModal" type="button" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="modal-body" style="padding: 14px 18px; white-space: normal;">
         <img id="posterPreviewImg" class="poster-preview-img" alt="Карточка-итог 2026 для Леры">
       </div>
       <div class="modal-footer">
-        <button id="downloadPosterBtn" class="btn btn-primary btn-sm" type="button">Скачать PNG</button>
+        <div class="btn-row-2">
+          <button id="downloadPosterBtn" class="btn btn-primary btn-sm" type="button">Скачать PNG</button>
+          <button id="copyPosterBtn" class="btn btn-soft btn-sm" type="button">Скопировать</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1744,6 +1784,7 @@
          ===================================================================== */
       const overflowModal = document.getElementById('overflowModal');
       const overflowModalTitle = document.getElementById('overflowModalTitle');
+      const resetModal = document.getElementById('resetModal');
       const letterModal = document.getElementById('letterModal');
       const posterModal = document.getElementById('posterModal');
       document.getElementById('letterModalBody').textContent = CONFIG.fullLetter;
@@ -1751,6 +1792,7 @@
       function isAnyModalOpen() {
         return (
           overflowModal.classList.contains('open') ||
+          resetModal.classList.contains('open') ||
           letterModal.classList.contains('open') ||
           posterModal.classList.contains('open')
         );
@@ -1758,6 +1800,7 @@
 
       function closeAllModals() {
         overflowModal.classList.remove('open');
+        resetModal.classList.remove('open');
         letterModal.classList.remove('open');
         posterModal.classList.remove('open');
       }
@@ -2214,7 +2257,7 @@
       });
 
       /* =====================================================================
-         СЛАЙД 8: ФИНАЛ, ВЕРДИКТ, ОБЪЯТИЯ, ОТВЕТ В TELEGRAM
+         СЛАЙД 8: ФИНАЛ, ВЕРДИКТ, ОБЪЯТИЯ, ОТВЕТ В TELEGRAM, СБРОС
          ===================================================================== */
       const verdictRow = document.getElementById('verdictRow');
       CONFIG.verdicts.forEach(function (v) {
@@ -2281,6 +2324,63 @@
         window.open(url, '_blank', 'noopener');
       });
 
+      /* Сброс прогресса */
+      document.getElementById('openResetBtn').addEventListener('click', function () {
+        resetModal.classList.add('open');
+        playTone(460, 0.05);
+        haptic('light');
+      });
+
+      document.getElementById('closeResetModal').addEventListener('click', closeAllModals);
+      document.getElementById('cancelResetBtn').addEventListener('click', closeAllModals);
+      resetModal.addEventListener('click', function (e) {
+        if (e.target === resetModal) closeAllModals();
+      });
+
+      document.getElementById('confirmResetBtn').addEventListener('click', function () {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+
+        state.batteryIdx = 0;
+        state.openedChapters = [];
+        state.vibes = [];
+        state.verdict = '';
+        state.hugs = 0;
+        state.overflowAcknowledged = false;
+        earlyLeaveAttempts = 0;
+
+        batteryWarnBox.classList.remove('visible', 'success');
+        batteryBypassBtn.style.display = 'none';
+        renderBattery();
+
+        chaptersList.querySelectorAll('.chapter-card').forEach(function (card) {
+          card.classList.remove('opened', 'expanded');
+        });
+        updateChaptersCounter();
+
+        vibeGrid.querySelectorAll('.vibe-chip').forEach(function (chip) {
+          chip.classList.remove('active');
+        });
+        updateVibeCounter();
+
+        verdictRow.querySelectorAll('.verdict-btn').forEach(function (btn) {
+          btn.classList.remove('selected');
+        });
+
+        hugCountEl.textContent = '0';
+
+        document.querySelectorAll('.slide-scroll').forEach(function (el) {
+          el.scrollTop = 0;
+        });
+
+        closeAllModals();
+        goToSlide(0);
+        playTone(480, 0.07, 'triangle');
+        haptic('success');
+        showToast('Прогресс сброшен');
+      });
+
       /* =====================================================================
          ТРАДИЦИОННЫЙ ФОРМАТ И КОПИРОВАНИЕ
          ===================================================================== */
@@ -2323,8 +2423,10 @@
       const posterCanvas = document.getElementById('poster-canvas');
       const posterPreviewImg = document.getElementById('posterPreviewImg');
       const downloadPosterBtn = document.getElementById('downloadPosterBtn');
-      let lastPosterDataUrl = '';
-      let lastPosterBlob = null;
+      const copyPosterBtn = document.getElementById('copyPosterBtn');
+
+      let posterDataUrl = '';
+      let posterBlob = null;
 
       function dataUrlToBlob(dataUrl) {
         const parts = dataUrl.split(',');
@@ -2332,41 +2434,11 @@
         const mime = mimeMatch ? mimeMatch[1] : 'image/png';
         const binary = atob(parts[1]);
         const len = binary.length;
-        const bytes = new Uint8Array(len);
+        const arr = new Uint8Array(len);
         for (let i = 0; i < len; i++) {
-          bytes[i] = binary.charCodeAt(i);
+          arr[i] = binary.charCodeAt(i);
         }
-        return new Blob([bytes], { type: mime });
-      }
-
-      function canvasToBlobAsync(canvas) {
-        return new Promise(function (resolve) {
-          if (typeof canvas.toBlob === 'function') {
-            canvas.toBlob(function (blob) {
-              if (blob) {
-                resolve(blob);
-              } else {
-                resolve(dataUrlToBlob(canvas.toDataURL('image/png')));
-              }
-            }, 'image/png');
-          } else {
-            resolve(dataUrlToBlob(canvas.toDataURL('image/png')));
-          }
-        });
-      }
-
-      function triggerBlobDownload(blob, filename) {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 1500);
+        return new Blob([arr], { type: mime });
       }
 
       function drawRoundRect(ctx, x, y, w, h, r) {
@@ -2531,65 +2603,141 @@
         ctx.textAlign = 'center';
         ctx.fillText('С днюхой! Обнял-приподнял!', W / 2, 1248);
 
-        lastPosterDataUrl = posterCanvas.toDataURL('image/png');
-        lastPosterBlob = await canvasToBlobAsync(posterCanvas);
-        posterPreviewImg.src = lastPosterDataUrl;
+        posterDataUrl = posterCanvas.toDataURL('image/png');
+        posterBlob = await new Promise(function (resolve) {
+          try {
+            posterCanvas.toBlob(function (b) { resolve(b); }, 'image/png');
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        if (!posterBlob && posterDataUrl) {
+          posterBlob = dataUrlToBlob(posterDataUrl);
+        }
+
+        posterPreviewImg.src = posterDataUrl;
         posterModal.classList.add('open');
         playFanfare();
         haptic('success');
       }
 
-      async function savePoster() {
-        const filename = 'itogi-2026-lera.png';
-        const blob = lastPosterBlob || await canvasToBlobAsync(posterCanvas);
-        const tgPlatform = tg && tg.platform ? String(tg.platform).toLowerCase() : '';
-        const isMobileEnv =
-          ['ios', 'android', 'android_x'].includes(tgPlatform) ||
-          /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      function getEnvInfo() {
+        const platform = (tg && tg.platform) ? String(tg.platform).toLowerCase() : '';
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || platform === 'ios' || platform === 'android';
+        const isTgDesktop = platform === 'tdesktop' || platform === 'macos';
+        const isMac = /Mac/i.test(navigator.platform || navigator.userAgent) || platform === 'macos';
+        return {
+          isMobile: isMobile,
+          isTgDesktop: isTgDesktop,
+          pasteShortcut: isMac ? 'Cmd+V' : 'Ctrl+V'
+        };
+      }
 
-        if (isMobileEnv && typeof navigator.share === 'function' && typeof File === 'function') {
+      function triggerBlobDownload(blob) {
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = 'itogi-2026-lera.png';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(blobUrl);
+        }, 15000);
+      }
+
+      async function copyPosterToClipboard() {
+        if (!posterBlob) return false;
+        if (!navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof window.ClipboardItem === 'undefined') {
+          return false;
+        }
+        try {
+          await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': posterBlob })]);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      downloadPosterBtn.addEventListener('click', async function () {
+        if (!posterBlob) return;
+        const env = getEnvInfo();
+
+        // 1. Мобильные устройства
+        if (env.isMobile) {
           try {
-            const file = new File([blob], filename, { type: 'image/png' });
-            if (typeof navigator.canShare !== 'function' || navigator.canShare({ files: [file] })) {
+            const file = new File([posterBlob], 'itogi-2026-lera.png', { type: 'image/png' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({
                 files: [file],
-                title: 'Карточка-итог 2026'
+                title: 'Итоги 2026 - Для Леры'
               });
+              showToast('Готово!');
               haptic('success');
               return;
             }
           } catch (err) {
-            if (err && err.name === 'AbortError') {
-              return;
-            }
+            if (err && err.name === 'AbortError') return;
           }
-        }
-
-        triggerBlobDownload(blob, filename);
-
-        if (isMobileEnv && tg) {
-          let copied = false;
-          try {
-            if (navigator.clipboard && typeof navigator.clipboard.write === 'function' && typeof ClipboardItem === 'function') {
-              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-              copied = true;
-            }
-          } catch (e) {}
-
-          if (copied) {
-            showToast('Карточка скопирована в буфер!', 2600);
-          } else {
-            showToast('Если загрузка не началась - зажми картинку, чтобы сохранить', 3200);
-          }
-          haptic('light');
-        } else {
-          showToast('Карточка сохранена!', 2400);
+          triggerBlobDownload(posterBlob);
+          showToast('Загрузка началась');
           haptic('success');
+          return;
         }
-      }
+
+        // 2. Десктоп - шаг A: нативный диалог «Сохранить как» (Chromium / WebView2)
+        if (typeof window.showSaveFilePicker === 'function') {
+          try {
+            const handle = await window.showSaveFilePicker({
+              suggestedName: 'itogi-2026-lera.png',
+              types: [{
+                description: 'PNG Image',
+                accept: { 'image/png': ['.png'] }
+              }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(posterBlob);
+            await writable.close();
+            showToast('Картинка сохранена!');
+            haptic('success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // 3. Десктоп - шаг B: Telegram Desktop (игнорирует <a download>, поэтому честно копируем в буфер)
+        if (env.isTgDesktop) {
+          const copied = await copyPosterToClipboard();
+          if (copied) {
+            showToast('В Telegram на ПК скачивание закрыто - картинка скопирована, жми ' + env.pasteShortcut + ' в чате', 4600);
+            haptic('success');
+          } else {
+            showToast('Нажми правой кнопкой по картинке -> «Сохранить» или «Копировать»', 4600);
+          }
+          return;
+        }
+
+        // 4. Десктоп - шаг C: обычный браузер
+        triggerBlobDownload(posterBlob);
+        showToast('Загрузка началась - проверь папку «Загрузки»');
+        haptic('success');
+      });
+
+      copyPosterBtn.addEventListener('click', async function () {
+        if (!posterBlob) return;
+        const env = getEnvInfo();
+        const copied = await copyPosterToClipboard();
+        if (copied) {
+          showToast('Картинка скопирована - вставь через ' + env.pasteShortcut, 3200);
+          haptic('success');
+        } else {
+          showToast('Нажми правой кнопкой по картинке -> «Копировать»', 3400);
+        }
+      });
 
       document.getElementById('buildPosterBtn').addEventListener('click', buildPoster);
-      downloadPosterBtn.addEventListener('click', savePoster);
 
       // Старт
       goToSlide(0);
