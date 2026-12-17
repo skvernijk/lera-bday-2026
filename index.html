@@ -242,18 +242,23 @@
     .slide {
       position: absolute;
       inset: 0;
+      z-index: 1;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
       transform: translateX(22px);
-      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
       display: flex;
       flex-direction: column;
     }
 
     .slide.active {
+      z-index: 2;
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
       transform: translateX(0);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
 
     .slide.prev-out {
@@ -798,7 +803,6 @@
       color: var(--text-main);
     }
 
-    /* Сноска в самом низу 5-го слайда прямо над кнопками навигации */
     .astro-footnote {
       margin-top: auto;
       padding-top: 16px;
@@ -930,6 +934,14 @@
       margin-top: 12px;
     }
 
+    .subtle-links-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
     .subtle-link {
       background: none;
       border: none;
@@ -939,18 +951,15 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
-      padding: 6px;
-      margin-top: 2px;
-      align-self: center;
+      padding: 5px 8px;
     }
 
-    .subtle-link.reset-link {
+    .subtle-link.muted {
       color: var(--text-soft);
       text-decoration: none;
-      margin-top: 0;
     }
 
-    .subtle-link.reset-link:hover {
+    .subtle-link.muted:hover {
       color: var(--terracotta-dark);
     }
 
@@ -993,24 +1002,17 @@
       cursor: default;
     }
 
-    /* Модальные окна: полное удаление из DOM hit-test при закрытии */
+    /* Модальные окна (динамически монтируются и полностью удаляются из DOM при закрытии) */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(43, 36, 32, 0.45);
-      backdrop-filter: blur(4px);
-      display: none;
+      background: rgba(43, 36, 32, 0.44);
+      display: flex;
       align-items: flex-end;
       justify-content: center;
       opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
-    }
-
-    .modal-overlay.mounted {
-      display: flex;
+      transition: opacity 0.18s ease;
     }
 
     .modal-overlay.center-dialog {
@@ -1020,12 +1022,10 @@
 
     .modal-overlay.open {
       opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
     }
 
-    .modal-overlay:not(.open),
-    .modal-overlay:not(.open) * {
+    .modal-overlay.closing,
+    .modal-overlay.closing * {
       pointer-events: none !important;
     }
 
@@ -1037,9 +1037,10 @@
       border-radius: 26px 26px 0 0;
       display: flex;
       flex-direction: column;
-      transform: translateY(28px);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(36px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 -10px 36px rgba(43, 36, 32, 0.18);
+      touch-action: pan-y;
     }
 
     .modal-overlay.center-dialog .modal-sheet {
@@ -1052,22 +1053,42 @@
       transform: translateY(0) scale(1);
     }
 
+    .modal-sheet.dragging {
+      transition: none !important;
+    }
+
+    .modal-handle-zone {
+      padding: 10px 0 4px;
+      cursor: grab;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .modal-handle-zone:active {
+      cursor: grabbing;
+    }
+
     .modal-handle {
-      width: 40px;
+      width: 42px;
       height: 4px;
       border-radius: 99px;
-      background: rgba(43, 36, 32, 0.16);
-      margin: 10px auto 4px;
-      flex-shrink: 0;
+      background: rgba(43, 36, 32, 0.18);
+      margin: 0 auto;
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 18px 12px;
+      padding: 8px 18px 12px;
       border-bottom: 1px solid var(--border-soft);
       flex-shrink: 0;
+      cursor: grab;
+    }
+
+    .modal-overlay.center-dialog .modal-header {
+      padding-top: 14px;
+      cursor: default;
     }
 
     .modal-title {
@@ -1077,9 +1098,8 @@
     }
 
     .modal-close {
-      width: 32px;
-      height: 32px;
-      padding: 0;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border-soft);
       background: var(--bg-base);
@@ -1088,13 +1108,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
       flex-shrink: 0;
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+
+    .modal-close:active {
+      transform: scale(0.92);
+      background: var(--border-soft);
     }
 
     .modal-close svg {
       display: block;
       width: 14px;
       height: 14px;
+      pointer-events: none;
     }
 
     .modal-body {
@@ -1117,11 +1145,14 @@
     }
 
     .poster-preview-img {
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-      border: 1px solid var(--border-soft);
+      max-height: 54dvh;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
       display: block;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      -webkit-user-drag: none;
     }
 
     /* Тост */
@@ -1141,13 +1172,16 @@
       text-align: center;
       box-shadow: 0 10px 26px rgba(43, 36, 32, 0.25);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
     }
 
     .toast.show {
       opacity: 1;
+      visibility: visible;
       transform: translateX(-50%) translateY(0);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0s;
     }
 
     #confetti-canvas {
@@ -1157,17 +1191,12 @@
       height: 100%;
       pointer-events: none;
       z-index: 150;
-    }
-
-    #poster-canvas {
       display: none;
-      pointer-events: none;
     }
   </style>
 </head>
 <body>
   <canvas id="confetti-canvas"></canvas>
-  <canvas id="poster-canvas" width="1080" height="1350"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="app-outer">
@@ -1349,8 +1378,10 @@
             <div class="final-stack no-select">
               <button class="btn btn-soft" id="buildPosterBtn" type="button">🖼️ Собрать карточку-итог</button>
               <button class="btn btn-primary" id="replyTgBtn" type="button">✈️ Ответить в Telegram</button>
-              <button class="subtle-link" id="openTraditionalBtn" type="button">Открыть традиционный формат письма</button>
-              <button class="subtle-link reset-link" id="openResetBtn" type="button">↺ Сбросить и пройти заново</button>
+              <div class="subtle-links-row">
+                <button class="subtle-link" id="openTraditionalBtn" type="button">Открыть традиционный формат письма</button>
+                <button class="subtle-link muted" id="resetFlowBtn" type="button">↺ Сбросить и пройти заново</button>
+              </div>
             </div>
           </div>
         </section>
@@ -1365,92 +1396,87 @@
     </main>
   </div>
 
-  <!-- Модальное окно: Перебор вайба на 6 слайде -->
-  <div class="modal-overlay center-dialog" id="overflowModal" role="dialog" aria-modal="true" aria-labelledby="overflowModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title" id="overflowModalTitle">Ого, перебор!</div>
-        <button class="modal-close" id="closeOverflowModal" type="button" aria-label="Закрыть">
-          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body" style="white-space: normal;">
-        Вообще-то лимит был 3 пункта. Но знаешь что? Для тебя в день рождения не жалко хоть 100. Забирай всё, что отметила, и смело листай дальше!
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-primary btn-sm" id="overflowProceedBtn" type="button">Забираю всё и дальше →</button>
-        <button class="btn btn-soft btn-sm" id="overflowMoreBtn" type="button">Подкорректировать</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Модальное окно: Традиционный формат -->
-  <div class="modal-overlay" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-handle"></div>
-      <div class="modal-header">
-        <div class="modal-title" id="letterModalTitle">Традиционный формат</div>
-        <button class="modal-close" id="closeLetterModal" type="button" aria-label="Закрыть">
-          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body" id="letterModalBody"></div>
-      <div class="modal-footer">
-        <button class="btn btn-primary btn-sm" id="copyLetterBtn" type="button">Скопировать текст</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Модальное окно: Предпросмотр Canvas-постера -->
-  <div class="modal-overlay" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-handle"></div>
-      <div class="modal-header">
-        <div class="modal-title" id="posterModalTitle">Карточка-итог 2026</div>
-        <button class="modal-close" id="closePosterModal" type="button" aria-label="Закрыть">
-          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body" style="padding: 14px 18px; white-space: normal;">
-        <img id="posterPreviewImg" class="poster-preview-img" alt="Карточка-итог 2026 для Леры">
-      </div>
-      <div class="modal-footer">
-        <div class="btn-row-2">
-          <button id="downloadPosterBtn" class="btn btn-primary btn-sm" type="button">Скачать PNG</button>
-          <button id="copyPosterBtn" class="btn btn-soft btn-sm" type="button">Скопировать</button>
+  <!-- ШАБЛОНЫ МОДАЛЬНЫХ ОКОН (вне активного DOM, монтируются при открытии и удаляются при закрытии) -->
+  <template id="tpl-overflow">
+    <div class="modal-overlay center-dialog" role="dialog" aria-modal="true" aria-labelledby="overflowModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div class="modal-title" id="overflowModalTitle">Ого, перебор!</div>
+          <button class="modal-close" data-close-modal type="button" aria-label="Закрыть">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" style="white-space: normal;">
+          Вообще-то лимит был 3 пункта. Но знаешь что? Для тебя в день рождения не жалко хоть 100. Забирай всё, что отметила, и смело листай дальше!
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-sm" id="overflowProceedBtn" type="button">Забираю всё и дальше →</button>
+          <button class="btn btn-soft btn-sm" id="overflowMoreBtn" type="button">Подкорректировать</button>
         </div>
       </div>
     </div>
-  </div>
+  </template>
 
-  <!-- Модальное окно: Сброс прогресса -->
-  <div class="modal-overlay center-dialog" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title" id="resetModalTitle">Сбросить прогресс?</div>
-        <button class="modal-close" id="closeResetModal" type="button" aria-label="Закрыть">
-          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          </svg>
-        </button>
+  <template id="tpl-letter">
+    <div class="modal-overlay" data-swipe-close="true" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-handle-zone"><div class="modal-handle"></div></div>
+        <div class="modal-header">
+          <div class="modal-title" id="letterModalTitle">Традиционный формат</div>
+          <button class="modal-close" data-close-modal type="button" aria-label="Закрыть">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="letterModalBody"></div>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-sm" id="copyLetterBtn" type="button">Скопировать текст</button>
+        </div>
       </div>
-      <div class="modal-body" style="white-space: normal;">
-        Заряд автора, открытые главы, выбранный вайб, вердикт и объятия очистятся - можно будет пройти выпуск с чистого листа.
+    </div>
+  </template>
+
+  <template id="tpl-poster">
+    <div class="modal-overlay" data-swipe-close="true" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-handle-zone"><div class="modal-handle"></div></div>
+        <div class="modal-header">
+          <div class="modal-title" id="posterModalTitle">Карточка-итог 2026</div>
+          <button class="modal-close" data-close-modal type="button" aria-label="Закрыть">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" style="padding: 14px 18px; white-space: normal;">
+          <img id="posterPreviewImg" class="poster-preview-img" draggable="false" alt="Карточка-итог 2026 для Леры">
+        </div>
+        <div class="modal-footer">
+          <div class="btn-row-2">
+            <button class="btn btn-primary btn-sm" id="downloadPosterBtn" type="button">Скачать PNG</button>
+            <button class="btn btn-soft btn-sm" id="copyPosterBtn" type="button">Скопировать</button>
+          </div>
+        </div>
       </div>
-      <div class="modal-footer">
-        <div class="btn-row-2">
+    </div>
+  </template>
+
+  <template id="tpl-reset">
+    <div class="modal-overlay center-dialog" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div class="modal-title" id="resetModalTitle">Сбросить всё и пройти заново?</div>
+          <button class="modal-close" data-close-modal type="button" aria-label="Закрыть">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" style="white-space: normal;">
+          Сбросятся заряд автора, открытые главы, выбранный вайб, вердикт и объятия - можно будет заполнить выпуск с чистого листа.
+        </div>
+        <div class="modal-footer">
           <button class="btn btn-primary btn-sm" id="confirmResetBtn" type="button">Да, сбросить</button>
-          <button class="btn btn-soft btn-sm" id="cancelResetBtn" type="button">Отмена</button>
+          <button class="btn btn-soft btn-sm" data-close-modal type="button">Отмена</button>
         </div>
       </div>
     </div>
-  </div>
+  </template>
 
   <script>
     (function () {
@@ -1734,7 +1760,7 @@
       }
 
       /* =====================================================================
-         КОНФЕТТИ НА CANVAS
+         КОНФЕТТИ НА CANVAS (СКРЫВАЕТСЯ ПРИ ПРОСТОЕ)
          ===================================================================== */
       const confettiCanvas = document.getElementById('confetti-canvas');
       const confettiCtx = confettiCanvas.getContext('2d');
@@ -1770,6 +1796,7 @@
             decay: 0.012 + Math.random() * 0.01
           });
         }
+        confettiCanvas.style.display = 'block';
         if (!confettiRaf) animateConfetti();
       }
 
@@ -1799,58 +1826,187 @@
           confettiRaf = requestAnimationFrame(animateConfetti);
         } else {
           confettiRaf = null;
+          confettiCanvas.style.display = 'none';
         }
       }
 
       /* =====================================================================
-         МОДАЛЬНЫЕ ОКНА (ГАРАНТИРОВАННОЕ СНЯТИЕ СЛОЯ ПРИ ЗАКРЫТИИ)
+         ДИНАМИЧЕСКИЕ МОДАЛЬНЫЕ ОКНА (МОНТИРОВАНИЕ + ПОЛНОЕ УДАЛЕНИЕ + СВАЙП ВНИЗ)
          ===================================================================== */
-      const overflowModal = document.getElementById('overflowModal');
-      const overflowModalTitle = document.getElementById('overflowModalTitle');
-      const letterModal = document.getElementById('letterModal');
-      const posterModal = document.getElementById('posterModal');
-      const resetModal = document.getElementById('resetModal');
-      const ALL_MODALS = [overflowModal, letterModal, posterModal, resetModal];
-      const modalHideTimers = new WeakMap();
-
-      document.getElementById('letterModalBody').textContent = CONFIG.fullLetter;
-
-      function openModal(modalEl) {
-        if (!modalEl) return;
-        const pending = modalHideTimers.get(modalEl);
-        if (pending) {
-          clearTimeout(pending);
-          modalHideTimers.delete(modalEl);
-        }
-        modalEl.classList.add('mounted');
-        void modalEl.offsetWidth;
-        modalEl.classList.add('open');
-      }
+      let activeOverlay = null;
+      let closeTimer = null;
 
       function isAnyModalOpen() {
-        return ALL_MODALS.some(function (m) {
-          return m.classList.contains('open');
+        return Boolean(activeOverlay);
+      }
+
+      function closeAllModals(immediate) {
+        clearTimeout(closeTimer);
+        const overlays = Array.from(document.querySelectorAll('.modal-overlay'));
+        activeOverlay = null;
+
+        overlays.forEach(function (ov) {
+          if (document.activeElement && ov.contains(document.activeElement)) {
+            document.activeElement.blur();
+          }
+          ov.style.pointerEvents = 'none';
+          ov.classList.add('closing');
+          ov.classList.remove('open');
+
+          if (immediate) {
+            ov.remove();
+          } else {
+            closeTimer = setTimeout(function () {
+              ov.remove();
+            }, 180);
+          }
         });
       }
 
-      function closeAllModals() {
-        ALL_MODALS.forEach(function (m) {
-          if (document.activeElement && m.contains(document.activeElement)) {
-            try {
-              document.activeElement.blur();
-            } catch (e) {}
-          }
-          m.classList.remove('open');
-          const prevTimer = modalHideTimers.get(m);
-          if (prevTimer) clearTimeout(prevTimer);
-          const timer = setTimeout(function () {
-            if (!m.classList.contains('open')) {
-              m.classList.remove('mounted');
-            }
-            modalHideTimers.delete(m);
-          }, 240);
-          modalHideTimers.set(m, timer);
+      function attachSwipeDownToClose(overlay) {
+        const sheet = overlay.querySelector('.modal-sheet');
+        const bodyEl = overlay.querySelector('.modal-body');
+        if (!sheet) return;
+
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let lastY = 0;
+        let lastTime = 0;
+        let velocity = 0;
+        let isDragging = false;
+        let canDrag = false;
+
+        sheet.addEventListener('pointerdown', function (e) {
+          // Игнорируем правую кнопку мыши (чтобы работал контекстный клик по картинке)
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (e.target.closest('button, a, input, textarea')) return;
+
+          const inHandleOrHeader = Boolean(e.target.closest('.modal-handle-zone, .modal-header'));
+          const atTop = !bodyEl || bodyEl.scrollTop <= 0;
+
+          if (!inHandleOrHeader && !atTop) return;
+
+          pointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          lastY = e.clientY;
+          lastTime = performance.now();
+          velocity = 0;
+          isDragging = false;
+          canDrag = true;
         });
+
+        sheet.addEventListener('pointermove', function (e) {
+          if (!canDrag || e.pointerId !== pointerId) return;
+
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+
+          if (!isDragging) {
+            if (dy > 8 && dy > Math.abs(dx)) {
+              isDragging = true;
+              sheet.classList.add('dragging');
+              try { sheet.setPointerCapture(pointerId); } catch (err) {}
+            } else if (dy < -8 || Math.abs(dx) > 12) {
+              canDrag = false;
+              return;
+            } else {
+              return;
+            }
+          }
+
+          if (isDragging) {
+            const clampedDy = Math.max(0, dy);
+            const now = performance.now();
+            const dt = now - lastTime;
+            if (dt > 0) {
+              velocity = (e.clientY - lastY) / dt;
+            }
+            lastY = e.clientY;
+            lastTime = now;
+
+            sheet.style.transform = 'translateY(' + clampedDy + 'px)';
+            const fade = Math.max(0.15, 1 - clampedDy / 360);
+            overlay.style.opacity = String(fade);
+          }
+        });
+
+        function finishDrag(e) {
+          if (e.pointerId !== pointerId) return;
+          const wasDragging = isDragging;
+          const dy = Math.max(0, e.clientY - startY);
+
+          canDrag = false;
+          isDragging = false;
+          pointerId = null;
+
+          if (!wasDragging) return;
+
+          try { sheet.releasePointerCapture(e.pointerId); } catch (err) {}
+          sheet.classList.remove('dragging');
+
+          if (dy > 85 || (dy > 35 && velocity > 0.4)) {
+            overlay.style.pointerEvents = 'none';
+            overlay.classList.add('closing');
+            sheet.style.transform = 'translateY(100%)';
+            overlay.style.opacity = '0';
+            activeOverlay = null;
+            playTone(430, 0.045);
+            haptic('light');
+            clearTimeout(closeTimer);
+            closeTimer = setTimeout(function () {
+              overlay.remove();
+            }, 180);
+          } else {
+            sheet.style.transform = '';
+            overlay.style.opacity = '';
+          }
+        }
+
+        sheet.addEventListener('pointerup', finishDrag);
+        sheet.addEventListener('pointercancel', finishDrag);
+      }
+
+      function openModalFromTemplate(templateId, onMount) {
+        closeAllModals(true);
+
+        const tpl = document.getElementById(templateId);
+        if (!tpl) return null;
+        const fragment = tpl.content.cloneNode(true);
+        const overlay = fragment.querySelector('.modal-overlay');
+        if (!overlay) return null;
+
+        document.body.appendChild(overlay);
+        activeOverlay = overlay;
+
+        overlay.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeAllModals(false);
+          });
+        });
+
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) {
+            closeAllModals(false);
+          }
+        });
+
+        if (overlay.dataset.swipeClose === 'true') {
+          attachSwipeDownToClose(overlay);
+        }
+
+        if (typeof onMount === 'function') {
+          onMount(overlay);
+        }
+
+        requestAnimationFrame(function () {
+          if (activeOverlay === overlay) {
+            overlay.classList.add('open');
+          }
+        });
+
+        return overlay;
       }
 
       /* =====================================================================
@@ -1939,8 +2095,23 @@
         }
 
         if (currentSlide === 5 && state.vibes.length > 3 && !state.overflowAcknowledged) {
-          overflowModalTitle.textContent = 'Ого, перебор! (' + state.vibes.length + ' из 3)';
-          openModal(overflowModal);
+          openModalFromTemplate('tpl-overflow', function (ov) {
+            ov.querySelector('#overflowModalTitle').textContent = 'Ого, перебор! (' + state.vibes.length + ' из 3)';
+            ov.querySelector('#overflowProceedBtn').addEventListener('click', function () {
+              state.overflowAcknowledged = true;
+              saveState();
+              closeAllModals(false);
+              spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 42);
+              playFanfare();
+              haptic('success');
+              goToSlide(6);
+            });
+            ov.querySelector('#overflowMoreBtn').addEventListener('click', function () {
+              closeAllModals(false);
+              playTone(480, 0.05);
+              haptic('light');
+            });
+          });
           playTone(580, 0.08, 'triangle');
           haptic('medium');
           return;
@@ -1967,30 +2138,9 @@
 
       nextBtn.addEventListener('click', attemptAdvanceForward);
 
-      document.getElementById('overflowProceedBtn').addEventListener('click', function () {
-        state.overflowAcknowledged = true;
-        saveState();
-        closeAllModals();
-        spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 42);
-        playFanfare();
-        haptic('success');
-        goToSlide(6);
-      });
-
-      document.getElementById('overflowMoreBtn').addEventListener('click', function () {
-        closeAllModals();
-        playTone(480, 0.05);
-        haptic('light');
-      });
-
-      document.getElementById('closeOverflowModal').addEventListener('click', closeAllModals);
-      overflowModal.addEventListener('click', function (e) {
-        if (e.target === overflowModal) closeAllModals();
-      });
-
       window.addEventListener('keydown', function (e) {
         if (isAnyModalOpen()) {
-          if (e.key === 'Escape') closeAllModals();
+          if (e.key === 'Escape') closeAllModals(false);
           return;
         }
         if (e.key === 'ArrowRight') {
@@ -2371,7 +2521,33 @@
         window.open(url, '_blank', 'noopener');
       });
 
-      /* Сброс прогресса */
+      /* =====================================================================
+         ТРАДИЦИОННЫЙ ФОРМАТ И СБРОС ПРОГРЕССА
+         ===================================================================== */
+      document.getElementById('openTraditionalBtn').addEventListener('click', function () {
+        openModalFromTemplate('tpl-letter', function (ov) {
+          ov.querySelector('#letterModalBody').textContent = CONFIG.fullLetter;
+          ov.querySelector('#copyLetterBtn').addEventListener('click', function () {
+            const ta = document.createElement('textarea');
+            ta.value = CONFIG.fullLetter;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('Текст скопирован');
+              haptic('success');
+            } catch (e) {
+              showToast('Не удалось скопировать текст');
+            }
+            document.body.removeChild(ta);
+          });
+        });
+        playTone(520, 0.05);
+        haptic('light');
+      });
+
       function resetAllProgress() {
         try {
           localStorage.removeItem(STORAGE_KEY);
@@ -2384,28 +2560,16 @@
         state.verdict = fresh.verdict;
         state.hugs = fresh.hugs;
         state.overflowAcknowledged = fresh.overflowAcknowledged;
-        earlyLeaveAttempts = 0;
 
-        renderBattery();
-        batteryCard.classList.remove('shake');
+        earlyLeaveAttempts = 0;
         batteryWarnBox.classList.remove('visible', 'success');
-        batteryWarnText.textContent = '';
         batteryBypassBtn.style.display = 'none';
+        renderBattery();
 
         chaptersList.querySelectorAll('.chapter-card').forEach(function (card) {
           card.classList.remove('opened', 'expanded');
         });
         updateChaptersCounter();
-
-        genreChips.querySelectorAll('.chip-btn').forEach(function (b, idx) {
-          b.classList.toggle('active', idx === 0);
-        });
-        genreComment.textContent = CONFIG.genres[0].text;
-
-        document.querySelectorAll('[data-astro]').forEach(function (b) {
-          b.classList.toggle('active', b.dataset.astro === 'astrology');
-        });
-        renderAstro('astrology');
 
         vibeGrid.querySelectorAll('.vibe-chip').forEach(function (chip) {
           chip.classList.remove('active');
@@ -2415,109 +2579,30 @@
         verdictRow.querySelectorAll('.verdict-btn').forEach(function (b) {
           b.classList.remove('selected');
         });
-
         hugCountEl.textContent = '0';
 
-        document.querySelectorAll('.slide-scroll').forEach(function (sc) {
-          sc.scrollTop = 0;
+        document.querySelectorAll('.slide-scroll').forEach(function (el) {
+          el.scrollTop = 0;
         });
 
-        closeAllModals();
+        closeAllModals(false);
         goToSlide(0);
-        playTone(460, 0.06, 'triangle');
-        haptic('success');
-        showToast('Прогресс сброшен');
+        playTone(460, 0.07, 'triangle');
+        haptic('medium');
+        showToast('Прогресс сброшен - можно пройти заново!');
       }
 
-      document.getElementById('openResetBtn').addEventListener('click', function () {
-        openModal(resetModal);
+      document.getElementById('resetFlowBtn').addEventListener('click', function () {
+        openModalFromTemplate('tpl-reset', function (ov) {
+          ov.querySelector('#confirmResetBtn').addEventListener('click', resetAllProgress);
+        });
         playTone(480, 0.05);
         haptic('light');
       });
 
-      document.getElementById('confirmResetBtn').addEventListener('click', resetAllProgress);
-      document.getElementById('cancelResetBtn').addEventListener('click', closeAllModals);
-      document.getElementById('closeResetModal').addEventListener('click', closeAllModals);
-      resetModal.addEventListener('click', function (e) {
-        if (e.target === resetModal) closeAllModals();
-      });
-
       /* =====================================================================
-         ТРАДИЦИОННЫЙ ФОРМАТ И КОПИРОВАНИЕ
+         ГЕНЕРАЦИЯ PNG-ПОСТЕРА (OFFSCREEN CANVAS 1080 x 1350) И СОХРАНЕНИЕ
          ===================================================================== */
-      document.getElementById('openTraditionalBtn').addEventListener('click', function () {
-        openModal(letterModal);
-        playTone(520, 0.05);
-        haptic('light');
-      });
-
-      document.getElementById('closeLetterModal').addEventListener('click', closeAllModals);
-      document.getElementById('closePosterModal').addEventListener('click', closeAllModals);
-
-      letterModal.addEventListener('click', function (e) {
-        if (e.target === letterModal) closeAllModals();
-      });
-      posterModal.addEventListener('click', function (e) {
-        if (e.target === posterModal) closeAllModals();
-      });
-
-      document.getElementById('copyLetterBtn').addEventListener('click', function () {
-        const ta = document.createElement('textarea');
-        ta.value = CONFIG.fullLetter;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Текст скопирован');
-          haptic('success');
-        } catch (e) {
-          showToast('Не удалось скопировать текст');
-        }
-        document.body.removeChild(ta);
-      });
-
-      /* =====================================================================
-         ГЕНЕРАЦИЯ И СОХРАНЕНИЕ PNG-ПОСТЕРА (1080 x 1350)
-         ===================================================================== */
-      const posterCanvas = document.getElementById('poster-canvas');
-      const posterPreviewImg = document.getElementById('posterPreviewImg');
-      const downloadPosterBtn = document.getElementById('downloadPosterBtn');
-      const copyPosterBtn = document.getElementById('copyPosterBtn');
-
-      let posterBlob = null;
-      let posterDataUrl = '';
-
-      function dataUrlToBlob(dataUrl) {
-        const parts = dataUrl.split(',');
-        const mimeMatch = parts[0].match(/:(.*?);/);
-        const mime = mimeMatch ? mimeMatch[1] : 'image/png';
-        const bin = atob(parts[1]);
-        const len = bin.length;
-        const arr = new Uint8Array(len);
-        for (let i = 0; i < len; i++) {
-          arr[i] = bin.charCodeAt(i);
-        }
-        return new Blob([arr], { type: mime });
-      }
-
-      function canvasToPngBlob(canvas, fallbackDataUrl) {
-        return new Promise(function (resolve) {
-          if (typeof canvas.toBlob === 'function') {
-            canvas.toBlob(function (blob) {
-              if (blob) {
-                resolve(blob);
-              } else {
-                resolve(dataUrlToBlob(fallbackDataUrl));
-              }
-            }, 'image/png');
-          } else {
-            resolve(dataUrlToBlob(fallbackDataUrl));
-          }
-        });
-      }
-
       function drawRoundRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -2528,6 +2613,33 @@
         ctx.closePath();
       }
 
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.style.display = 'none';
+        a.style.pointerEvents = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 60000);
+      }
+
+      async function copyPngBlobToClipboard(blob) {
+        if (!navigator.clipboard || typeof navigator.clipboard.write !== 'function' || typeof ClipboardItem === 'undefined') {
+          return false;
+        }
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
       async function buildPoster() {
         try {
           if (document.fonts && document.fonts.ready) {
@@ -2535,11 +2647,13 @@
           }
         } catch (e) {}
 
+        // Создаём canvas строго вне DOM
         const W = 1080;
         const H = 1350;
-        posterCanvas.width = W;
-        posterCanvas.height = H;
-        const ctx = posterCanvas.getContext('2d');
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
 
         // Фон
         ctx.fillStyle = '#FAF5F0';
@@ -2680,108 +2794,66 @@
         ctx.textAlign = 'center';
         ctx.fillText('С днюхой! Обнял-приподнял!', W / 2, 1248);
 
-        posterDataUrl = posterCanvas.toDataURL('image/png');
-        posterPreviewImg.src = posterDataUrl;
-        posterBlob = await canvasToPngBlob(posterCanvas, posterDataUrl);
+        const posterDataUrl = canvas.toDataURL('image/png');
+        const posterBlob = await new Promise(function (resolve) {
+          canvas.toBlob(function (b) { resolve(b); }, 'image/png');
+        });
 
-        openModal(posterModal);
+        openModalFromTemplate('tpl-poster', function (ov) {
+          const img = ov.querySelector('#posterPreviewImg');
+          img.src = posterDataUrl;
+
+          ov.querySelector('#downloadPosterBtn').addEventListener('click', async function () {
+            if (!posterBlob) return;
+            const filename = 'itogi-2026-lera.png';
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+              Boolean(tg && (tg.platform === 'ios' || tg.platform === 'android'));
+            const isTgDesktop = Boolean(tg && (tg.platform === 'tdesktop' || tg.platform === 'macos'));
+
+            if (isMobile) {
+              try {
+                const file = new File([posterBlob], filename, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({ files: [file], title: 'Итоги 2026 - Для Леры' });
+                  haptic('success');
+                  return;
+                }
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+              triggerBlobDownload(posterBlob, filename);
+              showToast('Картинка сохраняется...');
+              haptic('success');
+            } else if (isTgDesktop) {
+              const copied = await copyPngBlobToClipboard(posterBlob);
+              if (copied) {
+                showToast('Картинка скопирована! Вставь через Ctrl+V в Избранное или чат', 3800);
+                haptic('success');
+              } else {
+                showToast('Нажми правой кнопкой по картинке -> Сохранить как...', 3800);
+              }
+            } else {
+              triggerBlobDownload(posterBlob, filename);
+              showToast('Картинка скачана в Загрузки');
+              haptic('success');
+            }
+          });
+
+          ov.querySelector('#copyPosterBtn').addEventListener('click', async function () {
+            if (!posterBlob) return;
+            const copied = await copyPngBlobToClipboard(posterBlob);
+            if (copied) {
+              showToast('Картинка скопирована в буфер!');
+              haptic('success');
+            } else {
+              showToast('Не удалось скопировать - нажми правой кнопкой по картинке', 3600);
+            }
+          });
+        });
+
         playFanfare();
         haptic('success');
       }
-
-      async function copyPosterToClipboard() {
-        const blob = posterBlob || (posterDataUrl ? dataUrlToBlob(posterDataUrl) : null);
-        if (!blob) return false;
-        try {
-          if (navigator.clipboard && typeof navigator.clipboard.write === 'function' && typeof window.ClipboardItem === 'function') {
-            await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
-            return true;
-          }
-        } catch (e) {}
-        return false;
-      }
-
-      downloadPosterBtn.addEventListener('click', async function () {
-        const blob = posterBlob || (posterDataUrl ? dataUrlToBlob(posterDataUrl) : null);
-        if (!blob) return;
-
-        const fileName = 'itogi-2026-lera.png';
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        const isTgDesktop = Boolean(tg && (tg.platform === 'tdesktop' || tg.platform === 'macos'));
-
-        // 1. Мобильный Web Share API
-        if (isMobile && navigator.share && typeof File === 'function') {
-          try {
-            const file = new File([blob], fileName, { type: 'image/png' });
-            if (typeof navigator.canShare !== 'function' || navigator.canShare({ files: [file] })) {
-              await navigator.share({ files: [file], title: 'Итоги 2026 - Для Леры' });
-              haptic('success');
-              return;
-            }
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-          }
-        }
-
-        // 2. Десктопный диалог "Сохранить как" (File System Access API)
-        if (!isMobile && typeof window.showSaveFilePicker === 'function') {
-          try {
-            const handle = await window.showSaveFilePicker({
-              suggestedName: fileName,
-              types: [{ description: 'PNG Image', accept: { 'image/png': ['.png'] } }]
-            });
-            const writable = await handle.createWritable();
-            await writable.write(blob);
-            await writable.close();
-            showToast('Картинка сохранена');
-            haptic('success');
-            return;
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-          }
-        }
-
-        // 3. Telegram Desktop (блокирует <a download>, поэтому копируем в буфер)
-        if (isTgDesktop) {
-          const copied = await copyPosterToClipboard();
-          if (copied) {
-            showToast('Скопировано в буфер - вставь через Ctrl+V (или правый клик по картинке)', 3800);
-            haptic('success');
-          } else {
-            showToast('Нажми правой кнопкой по картинке -> Сохранить как', 3600);
-          }
-          return;
-        }
-
-        // 4. Обычные браузеры: безопасное скачивание через временную скрытую ссылку
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = fileName;
-        link.style.display = 'none';
-        link.style.pointerEvents = 'none';
-        try {
-          document.body.appendChild(link);
-          link.click();
-          showToast('Картинка сохранена');
-          haptic('success');
-        } catch (e) {
-          showToast('Нажми правой кнопкой по картинке -> Сохранить как', 3600);
-        } finally {
-          if (link.parentNode) link.parentNode.removeChild(link);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        }
-      });
-
-      copyPosterBtn.addEventListener('click', async function () {
-        const copied = await copyPosterToClipboard();
-        if (copied) {
-          showToast('Картинка скопирована в буфер');
-          haptic('success');
-        } else {
-          showToast('Нажми правой кнопкой по картинке -> Копировать', 3400);
-        }
-      });
 
       document.getElementById('buildPosterBtn').addEventListener('click', buildPoster);
 
