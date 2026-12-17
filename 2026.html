@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Итоги 2026 - Для Леры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-base: #FAF5F0;
+      --bg-card: #FFFDFB;
+      --bg-white: #FFFFFF;
+      --border-soft: #EBE2D8;
+      --text-main: #2B2420;
+      --text-muted: #786B63;
+      --text-soft: #9B8E85;
+      --terracotta: #C66D4E;
+      --terracotta-dark: #AA573A;
+      --terracotta-soft: rgba(198, 109, 78, 0.14);
+      --sage: #6F8D77;
+      --sage-dark: #4B6853;
+      --sage-soft: rgba(111, 141, 119, 0.16);
+      --lavender: #8E7DA6;
+      --lavender-dark: #66567D;
+      --lavender-soft: rgba(142, 125, 166, 0.16);
+      --peach-soft: rgba(226, 154, 124, 0.2);
+      --nav-dark: #26201D;
+      --shadow-card: 0 8px 24px rgba(43, 36, 32, 0.05), 0 2px 6px rgba(43, 36, 32, 0.03);
+      --shadow-phone: 0 24px 60px rgba(43, 36, 32, 0.14), 0 4px 16px rgba(43, 36, 32, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #EFE9E1;
+      color: var(--text-main);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      outline: none;
+    }
+
+    button:focus-visible {
+      box-shadow: 0 0 0 3px rgba(198, 109, 78, 0.26);
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Внешняя обёртка для десктопа */
+    .app-outer {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(226, 154, 124, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(142, 125, 166, 0.2), transparent 45%),
+        #EEE8DF;
+    }
+
+    /* Контейнер Stories */
+    .story-shell {
+      width: 100%;
+      max-width: 420px;
+      height: min(860px, calc(100dvh - 32px));
+      background-color: var(--bg-base);
+      border-radius: 30px;
+      box-shadow: var(--shadow-phone);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 500px) {
+      .app-outer {
+        padding: 0;
+        background: var(--bg-base);
+      }
+      .story-shell {
+        max-width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+      }
+    }
+
+    /* Пастельные фоновые блики */
+    .bg-blobs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(56px);
+      opacity: 0.52;
+    }
+
+    .blob-peach {
+      width: 240px;
+      height: 240px;
+      background: #F0C4AE;
+      top: -70px;
+      right: -55px;
+    }
+
+    .blob-sage {
+      width: 230px;
+      height: 230px;
+      background: #CBE0CF;
+      bottom: 70px;
+      left: -75px;
+    }
+
+    .blob-lavender {
+      width: 200px;
+      height: 200px;
+      background: #D8CCE8;
+      top: 44%;
+      right: -65px;
+      opacity: 0.42;
+    }
+
+    /* Верхняя шапка */
+    .story-header {
+      position: relative;
+      z-index: 10;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-bar {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .progress-seg {
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(43, 36, 32, 0.11);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--terracotta);
+      border-radius: 99px;
+      transition: width 0.28s ease;
+    }
+
+    .progress-seg.done .progress-fill,
+    .progress-seg.active .progress-fill {
+      width: 100%;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill-small {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(255, 253, 251, 0.9);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 253, 251, 0.94);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Область слайдов */
+    .slides-viewport {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(22px);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide.prev-out {
+      transform: translateX(-22px);
+    }
+
+    .slide-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 18px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .slide-scroll::-webkit-scrollbar-thumb {
+      background: rgba(43, 36, 32, 0.14);
+      border-radius: 99px;
+    }
+
+    /* Обложка */
+    .cover-top-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    .star-badge-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(198, 109, 78, 0.32);
+      background: var(--bg-white);
+      color: var(--terracotta);
+      font-size: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .star-badge-btn:active {
+      transform: scale(0.86) rotate(22deg);
+      background: var(--terracotta-soft);
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 99px;
+      background: var(--bg-white);
+      border: 1px solid rgba(198, 109, 78, 0.25);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+    }
+
+    .cover-title {
+      font-size: 33px;
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .accent-text {
+      color: var(--terracotta);
+    }
+
+    .slide-title {
+      font-size: 25px;
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.022em;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .slide-sub {
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 20px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .status-pill.sage {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border: 1px solid rgba(111, 141, 119, 0.28);
+    }
+
+    .status-pill.peach {
+      background: var(--peach-soft);
+      color: #934A30;
+      border: 1px solid rgba(198, 109, 78, 0.28);
+    }
+
+    .status-pill.lavender {
+      background: var(--lavender-soft);
+      color: var(--lavender-dark);
+      border: 1px solid rgba(142, 125, 166, 0.28);
+    }
+
+    .cover-hint {
+      margin-top: auto;
+      padding-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    /* Кнопки */
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(198, 109, 78, 0.26);
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(111, 141, 119, 0.28);
+    }
+
+    .btn-sage:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-soft {
+      background: var(--bg-white);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 12px rgba(43, 36, 32, 0.04);
+    }
+
+    .btn-sm {
+      padding: 11px 12px;
+      font-size: 13.5px;
+      border-radius: 14px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Слайд 2: Батарейка и встряхивание */
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: cardShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    .battery-visual {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .battery-shell {
+      width: 98px;
+      height: 48px;
+      border-radius: 13px;
+      border: 3px solid #B6AAA0;
+      padding: 4px;
+      position: relative;
+      flex-shrink: 0;
+      background: #FAF5F0;
+    }
+
+    .battery-shell::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 18px;
+      border-radius: 0 4px 4px 0;
+      background: #B6AAA0;
+    }
+
+    .battery-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 7px;
+      background: var(--terracotta);
+      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease;
+    }
+
+    .battery-pct {
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text-main);
+    }
+
+    .battery-msg {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--terracotta-dark);
+      margin-top: 4px;
+    }
+
+    .battery-warn-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--peach-soft);
+      border: 1px solid rgba(198, 109, 78, 0.3);
+      color: #8E442A;
+      font-size: 13px;
+      line-height: 1.48;
+      font-weight: 600;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .battery-warn-box.visible {
+      display: flex;
+    }
+
+    .battery-warn-box.success {
+      background: var(--sage-soft);
+      border-color: rgba(111, 141, 119, 0.34);
+      color: var(--sage-dark);
+    }
+
+    .bypass-link {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(198, 109, 78, 0.3);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #8E442A;
+      cursor: pointer;
+    }
+
+    /* Слайд 3: Яркие главы */
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chapter-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: 0 4px 12px rgba(43, 36, 32, 0.04);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.14s ease, background 0.2s ease;
+    }
+
+    .chapter-card:active {
+      transform: scale(0.985);
+    }
+
+    .chapter-card.opened {
+      border-color: rgba(111, 141, 119, 0.48);
+      background: var(--bg-white);
+    }
+
+    .chapter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(228, 201, 168, 0.34);
+      color: #6B5744;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .chapter-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(43, 36, 32, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-card.opened .chapter-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .chapter-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .chapter-note {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(43, 36, 32, 0.1);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .chapter-card.expanded .chapter-note {
+      display: block;
+    }
+
+    .counter-foot {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 12px;
+    }
+
+    /* Слайд 4: Саундтрек */
+    .artists-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .artist-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .artist-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .artist-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .artist-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .genre-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .chip-btn {
+      padding: 8px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .genre-comment {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+      background: var(--bg-base);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 58px;
+    }
+
+    /* Слайд 5: Астрология / Астрономия */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 16px;
+      background: rgba(43, 36, 32, 0.07);
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-white);
+      color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(43, 36, 32, 0.08);
+    }
+
+    .astro-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .astro-tile {
+      position: relative;
+      background: var(--bg-base);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 10px 6px 9px;
+      text-align: center;
+    }
+
+    .astro-star {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    .astro-tile-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .astro-tile-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Сноска в самом низу 5-го слайда прямо над кнопками навигации */
+    .astro-footnote {
+      margin-top: auto;
+      padding-top: 16px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .astro-footnote.hidden {
+      display: none;
+    }
+
+    /* Слайд 6: Выбор вайба */
+    .vibe-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .vibe-chip {
+      padding: 10px 13px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .vibe-chip:active {
+      transform: scale(0.97);
+    }
+
+    .vibe-chip.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .vibe-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .vibe-counter.overflow {
+      color: var(--terracotta-dark);
+    }
+
+    /* Слайд 7: Пожелания */
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wish-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: 0 4px 12px rgba(43, 36, 32, 0.04);
+    }
+
+    .wish-item-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--terracotta-dark);
+      margin-bottom: 4px;
+    }
+
+    .wish-item-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .wish-closing-card {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--peach-soft);
+      border: 1px solid rgba(198, 109, 78, 0.25);
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #8E442A;
+    }
+
+    /* Слайд 8: Финал */
+    .verdict-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+
+    .verdict-btn {
+      padding: 11px 4px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-muted);
+      font-size: clamp(11px, 3vw, 12.5px);
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .verdict-btn.selected {
+      background: var(--peach-soft);
+      border-color: var(--terracotta);
+      color: #8F452B;
+    }
+
+    .final-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .subtle-link {
+      background: none;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 6px;
+      margin-top: 2px;
+      align-self: center;
+    }
+
+    /* Нижняя навигация */
+    .story-footer {
+      position: relative;
+      z-index: 10;
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: linear-gradient(to top, var(--bg-base) 74%, rgba(250, 245, 240, 0));
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-btn.next {
+      background: var(--nav-dark);
+      border-color: var(--nav-dark);
+      color: #FFFFFF;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Модальные окна */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(43, 36, 32, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-overlay.center-dialog {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88dvh;
+      background: var(--bg-card);
+      border-radius: 26px 26px 0 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(28px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -10px 36px rgba(43, 36, 32, 0.18);
+    }
+
+    .modal-overlay.center-dialog .modal-sheet {
+      border-radius: 24px;
+      max-width: 370px;
+      transform: scale(0.94);
+    }
+
+    .modal-overlay.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(43, 36, 32, 0.16);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text-main);
+      white-space: pre-wrap;
+    }
+
+    .modal-footer {
+      padding: 12px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border-soft);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poster-preview-img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      display: block;
+    }
+
+    /* Тост */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 22px;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 200;
+      background: var(--nav-dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(43, 36, 32, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    #poster-canvas {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <canvas id="poster-canvas" width="1080" height="1350"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-outer">
+    <main class="story-shell" id="storyShell">
+      <div class="bg-blobs">
+        <div class="blob blob-peach"></div>
+        <div class="blob blob-sage"></div>
+        <div class="blob blob-lavender"></div>
+      </div>
+
+      <!-- Верхний прогресс-бар и шапка -->
+      <header class="story-header no-select">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="header-row">
+          <div class="header-left">
+            <span class="pill-small" id="slideCounter">1 / 8</span>
+            <span class="pill-small">Итоги 2026</span>
+          </div>
+          <button class="sound-btn" id="soundToggle" type="button" aria-label="Переключить звук">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">Звук</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Область слайдов -->
+      <div class="slides-viewport" id="slidesViewport">
+
+        <!-- СЛАЙД 1: Обложка -->
+        <section class="slide active" data-index="0">
+          <div class="slide-scroll">
+            <div class="cover-top-row no-select">
+              <button class="star-badge-btn" id="easterStarBtn" type="button" aria-label="Звёздочка">✦</button>
+              <span class="kicker-pill">Личный выпуск 2026</span>
+            </div>
+
+            <h1 class="cover-title">
+              С днём рождения, <span class="accent-text">Лера!</span>
+            </h1>
+
+            <p class="slide-sub">
+              Небольшой личный выпуск про твой 2026 год без лишнего пафоса - музыка, звёзды, яркие главы и пара честных слов от меня.
+            </p>
+
+            <div class="pills-row no-select">
+              <span class="status-pill sage">Доставка: ровно в срок</span>
+              <span class="status-pill peach">Написано: заранее</span>
+            </div>
+
+            <div class="cover-hint no-select">
+              Листай дальше - внутри есть на что потыкать
+            </div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 2: Статус автора -->
+        <section class="slide" data-index="1">
+          <div class="slide-scroll">
+            <h2 class="slide-title">Статус автора</h2>
+            <p class="slide-sub">
+              С годами выдавать что-то с особой приколюхой всё сложнее. Искра в глазах работает в режиме энергосбережения.
+            </p>
+
+            <div class="card" id="batteryCard">
+              <div class="battery-visual">
+                <div class="battery-shell">
+                  <div class="battery-fill" id="batteryFill"></div>
+                </div>
+                <div>
+                  <div class="battery-pct" id="batteryPct">10%</div>
+                  <div class="battery-msg" id="batteryMsg">Режим энергосбережения</div>
+                </div>
+              </div>
+              <button class="btn btn-primary no-select" id="chargeBtn" type="button">Растормошить</button>
+            </div>
+
+            <div class="battery-warn-box" id="batteryWarnBox">
+              <span id="batteryWarnText"></span>
+              <button class="bypass-link" id="batteryBypassBtn" type="button" style="display: none;">Проскочить так →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 3: Яркие главы года -->
+        <section class="slide" data-index="2">
+          <div class="slide-scroll">
+            <h2 class="slide-title">Яркие главы года</h2>
+            <p class="slide-sub">Нажми на карточку, чтобы открыть заметку</p>
+            <div class="chapters-list" id="chaptersList"></div>
+            <div class="counter-foot no-select" id="chaptersCounter">Открыто заметок: 0 из 6</div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 4: Саундтрек года -->
+        <section class="slide" data-index="3">
+          <div class="slide-scroll">
+            <h2 class="slide-title">Твой саундтрек года</h2>
+            <p class="slide-sub">Официальные итоги плейлиста 2026</p>
+
+            <div class="card" style="margin-bottom: 12px;">
+              <div style="font-size: 11.5px; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+                Топ-5 исполнителей
+              </div>
+              <div class="artists-list" id="artistsList"></div>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 13.5px; font-weight: 700; color: var(--text-main);">Жанровые качели</div>
+              <div class="genre-chips no-select" id="genreChips"></div>
+              <div class="genre-comment" id="genreComment"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 5: Прогноз от звёзд -->
+        <section class="slide" data-index="4">
+          <div class="slide-scroll">
+            <h2 class="slide-title">Прогноз от звёзд</h2>
+            <p class="slide-sub">Я в гороскопы всё ещё не верю, но ради твоего дня договоримся</p>
+
+            <div class="segmented no-select">
+              <button class="seg-btn active" type="button" data-astro="astrology">Астрология</button>
+              <button class="seg-btn" type="button" data-astro="astronomy">Астрономия</button>
+            </div>
+
+            <div class="card">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <span class="status-pill lavender" id="astroBadge" style="padding: 5px 11px; font-size: 11.5px;">Спецверсия для Леры</span>
+                <div id="astroSvgWrap"></div>
+              </div>
+              <p id="astroText" style="font-size: 14px; line-height: 1.56; color: var(--text-main);"></p>
+              <div class="astro-stats" id="astroStats"></div>
+            </div>
+
+            <div class="astro-footnote" id="astroFootnote">* Наверное. Я в этом ни черта не понимаю</div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 6: Выбор вайба на год -->
+        <section class="slide" data-index="5">
+          <div class="slide-scroll">
+            <h2 class="slide-title">Выбери вайб на этот год</h2>
+            <p class="slide-sub">Отметь до 3 пунктов - они попадут на твою карточку-итог и в ответ</p>
+
+            <div class="vibe-grid no-select" id="vibeGrid"></div>
+            <div class="vibe-counter no-select" id="vibeCounter">Выбрано: 0 из 3</div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 7: Главное пожелание -->
+        <section class="slide" data-index="6">
+          <div class="slide-scroll">
+            <h2 class="slide-title">Главное пожелание</h2>
+            <p class="slide-sub">Без пафоса и длинных лекций - только самое важное</p>
+
+            <div class="wishes-list" id="wishesList"></div>
+            <div class="wish-closing-card">С днюхой! Обнял-приподнял! И всего тебе самого офигительного!</div>
+          </div>
+        </section>
+
+        <!-- СЛАЙД 8: Финал -->
+        <section class="slide" data-index="7">
+          <div class="slide-scroll">
+            <h2 class="slide-title">Выпуск собран!</h2>
+            <p class="slide-sub" style="margin-bottom: 12px;">
+              С днём рождения, Лера! Оставь вердикт и забери свою карточку-итог.
+            </p>
+
+            <div style="font-size: 11.5px; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em;">
+              ВЕРДИКТ ПО ВЫПУСКУ
+            </div>
+            <div class="verdict-row no-select" id="verdictRow"></div>
+
+            <div class="btn-row-2 no-select">
+              <button class="btn btn-soft btn-sm" id="confettiBtn" type="button">🎉 Конфетти</button>
+              <button class="btn btn-soft btn-sm" id="hugBtn" type="button">🤗 Обнять ( <span id="hugCount">0</span> )</button>
+            </div>
+
+            <div class="final-stack no-select">
+              <button class="btn btn-soft" id="buildPosterBtn" type="button">🖼️ Собрать карточку-итог</button>
+              <button class="btn btn-primary" id="replyTgBtn" type="button">✈️ Ответить в Telegram</button>
+              <button class="subtle-link" id="openTraditionalBtn" type="button">Открыть традиционный формат письма</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Нижняя навигация -->
+      <footer class="story-footer no-select">
+        <button class="nav-btn" id="prevBtn" type="button">← Назад</button>
+        <button class="nav-btn next" id="nextBtn" type="button">Открыть выпуск →</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Модальное окно: Перебор вайба на 6 слайде -->
+  <div class="modal-overlay center-dialog" id="overflowModal" role="dialog" aria-modal="true" aria-labelledby="overflowModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title" id="overflowModalTitle">Ого, перебор!</div>
+        <button class="modal-close" id="closeOverflowModal" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" style="white-space: normal;">
+        Вообще-то лимит был 3 пункта. Но знаешь что? Для тебя в день рождения не жалко хоть 100. Забирай всё, что отметила, и смело листай дальше!
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" id="overflowProceedBtn" type="button">Забираю всё и дальше →</button>
+        <button class="btn btn-soft btn-sm" id="overflowMoreBtn" type="button">Подкорректировать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Традиционный формат -->
+  <div class="modal-overlay" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="letterModalTitle">Традиционный формат</div>
+        <button class="modal-close" id="closeLetterModal" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="letterModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" id="copyLetterBtn" type="button">Скопировать текст</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Предпросмотр Canvas-постера -->
+  <div class="modal-overlay" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="modal-title" id="posterModalTitle">Карточка-итог 2026</div>
+        <button class="modal-close" id="closePosterModal" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" style="padding: 14px 18px; white-space: normal;">
+        <img id="posterPreviewImg" class="poster-preview-img" alt="Карточка-итог 2026 для Леры">
+      </div>
+      <div class="modal-footer">
+        <a id="downloadPosterLink" class="btn btn-primary btn-sm" download="itogi-2026-lera.png" style="text-decoration: none;">Скачать PNG</a>
+        <div style="font-size: 11.5px; color: var(--text-soft); text-align: center;">
+          В Telegram на телефоне картинку можно также сохранить долгим нажатием
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         ЕДИНЫЙ ОБЪЕКТ КОНФИГУРАЦИИ
+         ===================================================================== */
+      const CONFIG = {
+        name: 'Лера',
+        year: '2026',
+        tgUsername: 'SKVernij',
+        easterToast: 'Да, я реально собрал это заранее, а не в 23:59',
+
+        batterySteps: [
+          { pct: 10, msg: 'Режим энергосбережения', btn: 'Растормошить', color: '#C66D4E' },
+          { pct: 28, msg: 'Подаёт признаки жизни', btn: 'Плеснуть кофе', color: '#D1815C' },
+          { pct: 46, msg: 'Почти проснулся', btn: 'Включить BTS погромче', color: '#DC9A6C' },
+          { pct: 64, msg: 'Искра начинает мерцать', btn: 'Налить двойной эспрессо', color: '#CBB17A' },
+          { pct: 82, msg: 'Ещё чуть-чуть...', btn: 'Дожать до максимума', color: '#94AD84' },
+          { pct: 100, msg: 'Заряжено! Даже раньше дедлайна', btn: 'Заряжено на максимум!', color: '#6F8D77' }
+        ],
+
+        earlyLeaveWarnings: [
+          'Эй, куда ты собралась раньше времени? Сначала заряди автора до 100%!',
+          'Не-не-не, на таком заряде дальше не уедем. Жми на кнопку выше!',
+          'Ладно, упорство засчитано, но всё равно хочется 100% :)'
+        ],
+
+        chapters: [
+          {
+            id: 'thailand_bts',
+            tag: 'Закрытый гештальт',
+            title: 'Таиланд и живой BTS',
+            note: 'Старое пожелание попасть на концерт наконец сбылось, ещё и в таком классном путешествии. Максимальный респект.'
+          },
+          {
+            id: 'bts_japan',
+            tag: 'Следующая цель',
+            title: 'BTS в Японии',
+            note: 'Раз одна большая мечта уже закрыта, планка логично растёт. Пусть билеты, виза и даты сложатся идеально.'
+          },
+          {
+            id: 'harry_potter',
+            tag: 'План-капкан',
+            title: 'Марафон по Гарри Поттеру',
+            note: 'Очередной уютный пересмотр всех частей под пледом - святая зимняя классика для восстановления души.'
+          },
+          {
+            id: 'chatgpt',
+            tag: 'Главный ассистент',
+            title: 'Уютные беседы с ChatGPT',
+            note: 'Терпеливый робот в наушниках, с которым можно обсудить вообще всё на свете под чашку кофе.'
+          },
+          {
+            id: 'coffee_walks',
+            tag: 'Базовый ритуал',
+            title: 'Кофе и прогулки',
+            note: 'Хороший кофе в руках и неспешный маршрут по городу как лучшая перезагрузка в любой непонятной ситуации.'
+          },
+          {
+            id: 'shopping',
+            tag: 'Терапия года',
+            title: 'Удачный шоппинг',
+            note: 'Когда новая классная вещь находится сама собой и поднимает настроение быстрее любой мотивации.'
+          }
+        ],
+
+        artists: [
+          { num: 1, name: 'JENNIE', sub: 'Ruby' },
+          { num: 2, name: 'BTS', sub: 'ARIRANG' },
+          { num: 3, name: 'Arctic Monkeys', sub: 'AM' },
+          { num: 4, name: 'Taylor Swift и Jung Kook', sub: 'GOLDEN' },
+          { num: 5, name: 'Ludovico Einaudi', sub: 'современная классика' }
+        ],
+
+        genres: [
+          { name: 'K-Pop', text: 'Главный двигатель года: от сольной JENNIE и Jung Kook до громких концертных хитов BTS.' },
+          { name: 'Дэнс-поп', text: 'Идеальный режим для сборов, прогулок по городу и ощущения, что ты главная героиня.' },
+          { name: 'Инди', text: 'Вайб Arctic Monkeys для вечерних мыслей, красивых закатов и стильной задумчивости.' },
+          { name: 'Современная классика', text: 'Ludovico Einaudi - когда хочется замедлиться, выпить кофе и красиво помолчать.' },
+          { name: 'Бразильский фонк', text: 'Неожиданный поворот после неоклассики - но именно такие контрасты делают плейлист живым.' }
+        ],
+
+        astro: {
+          astrology: {
+            badge: 'Спецверсия для Леры',
+            svg: '<svg width="84" height="30" viewBox="0 0 84 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 21L28 9L50 18L74 6" stroke="#8E7DA6" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="8" cy="21" r="3" fill="#D9B694"/><circle cx="28" cy="9" r="3.5" fill="#8E7DA6"/><circle cx="50" cy="18" r="2.5" fill="#C66D4E"/><circle cx="74" cy="6" r="3.5" fill="#6F8D77"/></svg>',
+            text: 'С началом твоего личного Соляра всё складывается как надо: Солнце в Козероге даёт спокойную силу и упорство, а Меркурий идёт директно и не мешает планам. Впереди открыт коридор для крутых поездок (Япония, привет), удачного шоппинга и уютных вечеров с кофе и Гарри Поттером.',
+            hasStars: true,
+            stats: [
+              { label: 'Солнце', val: 'в Козероге' },
+              { label: 'Меркурий', val: 'директный' },
+              { label: 'Соляр', val: 'удачный' }
+            ]
+          },
+          astronomy: {
+            badge: 'Версия автора',
+            svg: '<svg width="84" height="30" viewBox="0 0 84 30" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="42" cy="15" rx="32" ry="9" stroke="#6F8D77" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="42" cy="15" r="4.5" fill="#C66D4E"/><circle cx="71" cy="12" r="3" fill="#6F8D77"/></svg>',
+            text: 'Если строго по науке: Земля честно сделала ещё один полный оборот вокруг Солнца, звёзды висят в парсеках от нас и никому не мешают. Никакой мистики, но новый виток точно принесёт много вкусного кофе, спокойствия и классных поездок.',
+            hasStars: false,
+            stats: [
+              { label: 'Орбита', val: '+1 виток' },
+              { label: 'Гравитация', val: 'в норме' },
+              { label: 'Прогноз', val: 'отличный' }
+            ]
+          }
+        },
+
+        vibes: [
+          'Спокойная энергия без выгорания',
+          'Билет в Японию на BTS',
+          'Кофе, плед и Гарри Поттер',
+          'Удачный шоппинг и прогулки',
+          'Больше приятных глупостей',
+          'Ноль поводов превозмогать',
+          'Тёплые люди рядом',
+          'Идеальный баланс отдыха и дел',
+          'Новые поездки и впечатления',
+          'Моменты, когда просто хорошо'
+        ],
+
+        wishes: [
+          {
+            title: 'Спокойной энергии',
+            text: 'Сил, которые не приходится выжимать из себя на чистом упрямстве ради очередного дедлайна, а здоровой энергии в комфортном темпе.'
+          },
+          {
+            title: 'Кайфа от побед',
+            text: 'Чтобы фирменное упорство приносило крутые результаты и удовольствие, а не выгорание.'
+          },
+          {
+            title: 'Своих людей рядом',
+            text: 'Тех, с кем можно и великие дела крутить, и просто молча тупить, не изображая продуктивных взрослых.'
+          },
+          {
+            title: 'Больше радости',
+            text: 'Поменьше поводов превозмогать, побольше вкусного кофе, приятных глупостей и дней, когда просто хорошо.'
+          }
+        ],
+
+        verdicts: [
+          'Офигенно ✨',
+          'Приемлемо 😌',
+          'Иди поспи 😴'
+        ],
+
+        fullLetter: 'Кхе. Привет, Лера!\n\nОчередной круг замкнулся, и мы снова здесь - в традиционной предновогодней точке. И внезапно, вопреки всему, это сообщение прилетает к тебе вовремя. Автор даже заранее подготовился, сам до конца не верю.\n\nСлушай, буду честен: с годами креативить поздравления становится всё сложнее. Выдавать каждый раз что-то с особой приколюхой - задача со звёздочкой, искра в глазах мерцает в режиме энергосбережения, а пожелания "чтобы поменьше мучаться" и "чтобы было просто нормально и спокойно" из студенческих шуток окончательно превратились в базовую жизненную необходимость.\n\nНо мне всё равно хотелось сделать чуть больше, чем просто короткое "с др". Без пафосной философии и лишней драмы - только по делу.\n\nС днём рождения тебя!\n\nЖелаю тебе сил - но не тех, которые приходится выжимать из себя на чистом упрямстве ради очередного дедлайна, а спокойной, здоровой энергии. Чтобы твоё фирменное упорство приносило тебе крутые результаты и кайф, а не выгорание. Чтобы ты брала свои вершины в комфортном темпе, а не ценой нервных клеток.\n\nПусть рядом всегда будут люди, с которыми можно и великие дела крутить, и просто молча тупить за чашкой кофе, вообще не изображая из себя продуктивных взрослых. Пусть в жизни будет поменьше поводов превозмогать и побольше - искренне радоваться всяким приятным глупостям, удачным поездкам, классным концертам и уютным вечерам.\n\nНу и традиционно: пусть этот год окажется получше предыдущего, а следующий - и того лучше.\n\nС днюхой! Обнял-приподнял! И всего тебе самого офигительного!'
+      };
+
+      /* =====================================================================
+         TELEGRAM WEB APP SDK
+         ===================================================================== */
+      let tg = null;
+      try {
+        if (window.Telegram && window.Telegram.WebApp) {
+          tg = window.Telegram.WebApp;
+          tg.ready();
+          tg.expand();
+          if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#FAF5F0');
+          if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes();
+        }
+      } catch (e) {}
+
+      function haptic(type) {
+        try {
+          if (!tg || !tg.HapticFeedback) return;
+          if (type === 'success' || type === 'warning' || type === 'error') {
+            tg.HapticFeedback.notificationOccurred(type);
+          } else {
+            tg.HapticFeedback.impactOccurred(type || 'light');
+          }
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+         СОСТОЯНИЕ И LOCALSTORAGE
+         ===================================================================== */
+      const STORAGE_KEY = 'lera_wrapped_2026_state_v5';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              batteryIdx: Math.min(CONFIG.batterySteps.length - 1, Math.max(0, Number(p.batteryIdx) || 0)),
+              openedChapters: Array.isArray(p.openedChapters) ? p.openedChapters : [],
+              vibes: Array.isArray(p.vibes) ? p.vibes : [],
+              verdict: typeof p.verdict === 'string' ? p.verdict : '',
+              hugs: Number(p.hugs) || 0,
+              overflowAcknowledged: Boolean(p.overflowAcknowledged)
+            };
+          }
+        } catch (e) {}
+        return {
+          batteryIdx: 0,
+          openedChapters: [],
+          vibes: [],
+          verdict: '',
+          hugs: 0,
+          overflowAcknowledged: false
+        };
+      }
+
+      const state = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+         WEB AUDIO API (ЗВУК ВКЛЮЧЁН ПО УМОЛЧАНИЮ)
+         ===================================================================== */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function ensureAudioCtx() {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      window.addEventListener('pointerdown', ensureAudioCtx, { once: true, passive: true });
+      window.addEventListener('click', ensureAudioCtx, { once: true, passive: true });
+
+      function playTone(freq, dur, type) {
+        if (!soundEnabled) return;
+        try {
+          ensureAudioCtx();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq || 520, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime((freq || 520) * 0.84, audioCtx.currentTime + (dur || 0.06));
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.06));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (dur || 0.06));
+        } catch (e) {}
+      }
+
+      function playWarnSound() {
+        if (!soundEnabled) return;
+        playTone(320, 0.08, 'triangle');
+        setTimeout(function () { playTone(250, 0.1, 'triangle'); }, 80);
+      }
+
+      function playFanfare() {
+        if (!soundEnabled) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+          setTimeout(function () { playTone(f, 0.14, 'triangle'); }, i * 60);
+        });
+      }
+
+      /* =====================================================================
+         ТОСТ-УВЕДОМЛЕНИЯ
+         ===================================================================== */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(text, duration) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, duration || 2800);
+      }
+
+      /* =====================================================================
+         КОНФЕТТИ НА CANVAS
+         ===================================================================== */
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let particles = [];
+      let confettiRaf = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      const CONFETTI_COLORS = ['#C66D4E', '#6F8D77', '#8E7DA6', '#E4B48C', '#DF9278', '#A5BFA8'];
+
+      function spawnConfetti(x, y, count) {
+        const cx = typeof x === 'number' ? x : window.innerWidth / 2;
+        const cy = typeof y === 'number' ? y : window.innerHeight * 0.45;
+        const n = count || 45;
+        for (let i = 0; i < n; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 6.5;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.2,
+            size: 5 + Math.random() * 6,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 12,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.01
+          });
+        }
+        if (!confettiRaf) animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.16;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          confettiCtx.save();
+          confettiCtx.globalAlpha = p.life;
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rot * Math.PI) / 180);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+          confettiCtx.restore();
+        }
+        if (particles.length > 0) {
+          confettiRaf = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiRaf = null;
+        }
+      }
+
+      /* =====================================================================
+         МОДАЛЬНЫЕ ОКНА
+         ===================================================================== */
+      const overflowModal = document.getElementById('overflowModal');
+      const overflowModalTitle = document.getElementById('overflowModalTitle');
+      const letterModal = document.getElementById('letterModal');
+      const posterModal = document.getElementById('posterModal');
+      document.getElementById('letterModalBody').textContent = CONFIG.fullLetter;
+
+      function isAnyModalOpen() {
+        return (
+          overflowModal.classList.contains('open') ||
+          letterModal.classList.contains('open') ||
+          posterModal.classList.contains('open')
+        );
+      }
+
+      function closeAllModals() {
+        overflowModal.classList.remove('open');
+        letterModal.classList.remove('open');
+        posterModal.classList.remove('open');
+      }
+
+      /* =====================================================================
+         НАВИГАЦИЯ ПО 8 СЛАЙДАМ
+         ===================================================================== */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+
+      const progressBar = document.getElementById('progressBar');
+      const slideCounter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      for (let i = 0; i < totalSlides; i++) {
+        const seg = document.createElement('div');
+        seg.className = 'progress-seg';
+        seg.innerHTML = '<div class="progress-fill"></div>';
+        progressBar.appendChild(seg);
+      }
+      const progressSegs = Array.from(progressBar.children);
+
+      function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        slides.forEach(function (s, idx) {
+          s.classList.remove('active', 'prev-out');
+          if (idx === index) {
+            s.classList.add('active');
+          } else if (idx < index) {
+            s.classList.add('prev-out');
+          }
+        });
+        currentSlide = index;
+        progressSegs.forEach(function (seg, idx) {
+          seg.classList.toggle('done', idx < currentSlide);
+          seg.classList.toggle('active', idx === currentSlide);
+        });
+        slideCounter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
+        prevBtn.disabled = currentSlide === 0;
+        if (currentSlide === 0) {
+          nextBtn.textContent = 'Открыть выпуск →';
+        } else if (currentSlide === totalSlides - 1) {
+          nextBtn.textContent = 'В начало ↺';
+        } else {
+          nextBtn.textContent = 'Дальше →';
+        }
+      }
+
+      /* Перехват раннего ухода со слайда 2 (заряд < 100%) */
+      const batteryCard = document.getElementById('batteryCard');
+      const batteryWarnBox = document.getElementById('batteryWarnBox');
+      const batteryWarnText = document.getElementById('batteryWarnText');
+      const batteryBypassBtn = document.getElementById('batteryBypassBtn');
+      let earlyLeaveAttempts = 0;
+
+      function triggerEarlyBatteryWarning() {
+        earlyLeaveAttempts += 1;
+        const msgIdx = Math.min(earlyLeaveAttempts - 1, CONFIG.earlyLeaveWarnings.length - 1);
+        const msg = CONFIG.earlyLeaveWarnings[msgIdx];
+
+        batteryCard.classList.remove('shake');
+        void batteryCard.offsetWidth;
+        batteryCard.classList.add('shake');
+
+        batteryWarnBox.classList.remove('success');
+        batteryWarnBox.classList.add('visible');
+        batteryWarnText.textContent = msg;
+        batteryBypassBtn.style.display = earlyLeaveAttempts >= 3 ? 'inline-block' : 'none';
+
+        showToast(msg, 2600);
+        playWarnSound();
+        haptic('warning');
+      }
+
+      batteryBypassBtn.addEventListener('click', function () {
+        goToSlide(2);
+        playTone(540, 0.05);
+        haptic('light');
+      });
+
+      function attemptAdvanceForward() {
+        // Проверка недозаряда на слайде 2 (индекс 1)
+        const currentPct = (CONFIG.batterySteps[state.batteryIdx] || CONFIG.batterySteps[0]).pct;
+        if (currentSlide === 1 && currentPct < 100) {
+          triggerEarlyBatteryWarning();
+          return;
+        }
+
+        // Проверка перебора вайба на слайде 6 (индекс 5)
+        if (currentSlide === 5 && state.vibes.length > 3 && !state.overflowAcknowledged) {
+          overflowModalTitle.textContent = 'Ого, перебор! (' + state.vibes.length + ' из 3)';
+          overflowModal.classList.add('open');
+          playTone(580, 0.08, 'triangle');
+          haptic('medium');
+          return;
+        }
+
+        if (currentSlide < totalSlides - 1) {
+          goToSlide(currentSlide + 1);
+          playTone(540, 0.05);
+          haptic('light');
+        } else {
+          goToSlide(0);
+          playTone(480, 0.06);
+          haptic('light');
+        }
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentSlide > 0) {
+          goToSlide(currentSlide - 1);
+          playTone(420, 0.05);
+          haptic('light');
+        }
+      });
+
+      nextBtn.addEventListener('click', attemptAdvanceForward);
+
+      document.getElementById('overflowProceedBtn').addEventListener('click', function () {
+        state.overflowAcknowledged = true;
+        saveState();
+        closeAllModals();
+        spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 42);
+        playFanfare();
+        haptic('success');
+        goToSlide(6);
+      });
+
+      document.getElementById('overflowMoreBtn').addEventListener('click', function () {
+        closeAllModals();
+        playTone(480, 0.05);
+        haptic('light');
+      });
+
+      document.getElementById('closeOverflowModal').addEventListener('click', closeAllModals);
+      overflowModal.addEventListener('click', function (e) {
+        if (e.target === overflowModal) closeAllModals();
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (isAnyModalOpen()) {
+          if (e.key === 'Escape') closeAllModals();
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          if (currentSlide < totalSlides - 1) attemptAdvanceForward();
+        } else if (e.key === 'ArrowLeft') {
+          if (currentSlide > 0) {
+            goToSlide(currentSlide - 1);
+            playTone(420, 0.05);
+          }
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchActive = false;
+      const viewport = document.getElementById('slidesViewport');
+
+      viewport.addEventListener('touchstart', function (e) {
+        if (isAnyModalOpen() || e.touches.length !== 1) return;
+        if (e.target.closest('button, a, input, textarea')) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchActive = true;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', function (e) {
+        if (!touchActive) return;
+        touchActive = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && currentSlide < totalSlides - 1) {
+            attemptAdvanceForward();
+          } else if (dx > 0 && currentSlide > 0) {
+            goToSlide(currentSlide - 1);
+            playTone(420, 0.05);
+            haptic('light');
+          }
+        }
+      }, { passive: true });
+
+      /* =====================================================================
+         ЗВУК И ПАСХАЛКА НА 1 СЛАЙДЕ
+         ===================================================================== */
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      function renderSoundBtn() {
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'Звук' : 'Без звука';
+      }
+      renderSoundBtn();
+
+      soundToggle.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        renderSoundBtn();
+        if (soundEnabled) playTone(600, 0.07, 'triangle');
+        haptic('light');
+      });
+
+      let easterClicks = 0;
+      let easterTimer = null;
+      document.getElementById('easterStarBtn').addEventListener('click', function (e) {
+        easterClicks += 1;
+        clearTimeout(easterTimer);
+        easterTimer = setTimeout(function () { easterClicks = 0; }, 2200);
+        playTone(520 + easterClicks * 65, 0.06, 'triangle');
+        haptic('light');
+        if (easterClicks >= 4) {
+          easterClicks = 0;
+          const r = e.currentTarget.getBoundingClientRect();
+          spawnConfetti(r.left + r.width / 2, r.top + r.height / 2, 48);
+          playFanfare();
+          haptic('success');
+          showToast(CONFIG.easterToast, 4400);
+        }
+      });
+
+      /* =====================================================================
+         СЛАЙД 2: ЗАРЯДКА АВТОРА
+         ===================================================================== */
+      const batteryFill = document.getElementById('batteryFill');
+      const batteryPct = document.getElementById('batteryPct');
+      const batteryMsg = document.getElementById('batteryMsg');
+      const chargeBtn = document.getElementById('chargeBtn');
+
+      function renderBattery() {
+        const step = CONFIG.batterySteps[state.batteryIdx] || CONFIG.batterySteps[0];
+        batteryFill.style.width = step.pct + '%';
+        batteryFill.style.backgroundColor = step.color;
+        batteryPct.textContent = step.pct + '%';
+        batteryMsg.textContent = step.msg;
+        chargeBtn.textContent = step.btn;
+        if (step.pct >= 100) {
+          chargeBtn.classList.remove('btn-primary');
+          chargeBtn.classList.add('btn-sage');
+        } else {
+          chargeBtn.classList.remove('btn-sage');
+          chargeBtn.classList.add('btn-primary');
+        }
+      }
+      renderBattery();
+
+      chargeBtn.addEventListener('click', function () {
+        if (state.batteryIdx < CONFIG.batterySteps.length - 1) {
+          state.batteryIdx += 1;
+          saveState();
+          renderBattery();
+          const step = CONFIG.batterySteps[state.batteryIdx];
+          if (step.pct >= 100) {
+            const r = batteryFill.getBoundingClientRect();
+            spawnConfetti(r.left + r.width / 2, r.top, 60);
+            playFanfare();
+            haptic('success');
+            if (batteryWarnBox.classList.contains('visible')) {
+              batteryWarnBox.classList.add('success');
+              batteryWarnText.textContent = 'Вот теперь можно идти дальше!';
+              batteryBypassBtn.style.display = 'none';
+            }
+          } else {
+            playTone(430 + state.batteryIdx * 65, 0.06, 'triangle');
+            haptic('medium');
+          }
+        } else {
+          const r = chargeBtn.getBoundingClientRect();
+          spawnConfetti(r.left + r.width / 2, r.top, 24);
+          playTone(760, 0.08, 'triangle');
+          haptic('light');
+          showToast('Искра уже на 100% - можно листать дальше!');
+        }
+      });
+
+      /* =====================================================================
+         СЛАЙД 3: 6 ЯРКИХ ГЛАВ ГОДА
+         ===================================================================== */
+      const chaptersList = document.getElementById('chaptersList');
+      const chaptersCounter = document.getElementById('chaptersCounter');
+
+      function updateChaptersCounter() {
+        chaptersCounter.textContent = 'Открыто заметок: ' + state.openedChapters.length + ' из ' + CONFIG.chapters.length;
+      }
+
+      CONFIG.chapters.forEach(function (ch) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chapter-card';
+        if (state.openedChapters.includes(ch.id)) btn.classList.add('opened');
+
+        btn.innerHTML =
+          '<div class="chapter-top">' +
+            '<span class="chapter-tag">' + ch.tag + '</span>' +
+            '<span class="chapter-check">✓</span>' +
+          '</div>' +
+          '<div class="chapter-title">' + ch.title + '</div>' +
+          '<div class="chapter-note">' + ch.note + '</div>';
+
+        btn.addEventListener('click', function (e) {
+          const isExpanded = btn.classList.toggle('expanded');
+          const wasOpened = state.openedChapters.includes(ch.id);
+          if (isExpanded && !wasOpened) {
+            state.openedChapters.push(ch.id);
+            btn.classList.add('opened');
+            saveState();
+            updateChaptersCounter();
+            const r = e.currentTarget.getBoundingClientRect();
+            spawnConfetti(r.right - 24, r.top + 20, 18);
+            playTone(620, 0.06, 'triangle');
+            haptic('light');
+            if (state.openedChapters.length === CONFIG.chapters.length) {
+              spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 52);
+              playFanfare();
+              showToast('Все 6 глав открыты - отличный год!');
+            }
+          } else {
+            playTone(470, 0.04);
+            haptic('light');
+          }
+        });
+        chaptersList.appendChild(btn);
+      });
+      updateChaptersCounter();
+
+      /* =====================================================================
+         СЛАЙД 4: САУНДТРЕК ГОДА
+         ===================================================================== */
+      const artistsList = document.getElementById('artistsList');
+      CONFIG.artists.forEach(function (a) {
+        const row = document.createElement('div');
+        row.className = 'artist-row';
+        row.innerHTML =
+          '<span class="artist-num">' + a.num + '</span>' +
+          '<div>' +
+            '<div class="artist-name">' + a.name + '</div>' +
+            '<div class="artist-sub">' + a.sub + '</div>' +
+          '</div>';
+        artistsList.appendChild(row);
+      });
+
+      const genreChips = document.getElementById('genreChips');
+      const genreComment = document.getElementById('genreComment');
+
+      CONFIG.genres.forEach(function (g, idx) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip-btn' + (idx === 0 ? ' active' : '');
+        chip.textContent = g.name;
+        chip.addEventListener('click', function () {
+          genreChips.querySelectorAll('.chip-btn').forEach(function (b) { b.classList.remove('active'); });
+          chip.classList.add('active');
+          genreComment.textContent = g.text;
+          playTone(500 + idx * 45, 0.05, 'triangle');
+          haptic('light');
+        });
+        genreChips.appendChild(chip);
+      });
+      genreComment.textContent = CONFIG.genres[0].text;
+
+      /* =====================================================================
+         СЛАЙД 5: АСТРОЛОГИЯ (СЛЕВА, ПО УМОЛЧАНИЮ) / АСТРОНОМИЯ (СПРАВА)
+         ===================================================================== */
+      const astroBadge = document.getElementById('astroBadge');
+      const astroSvgWrap = document.getElementById('astroSvgWrap');
+      const astroText = document.getElementById('astroText');
+      const astroStats = document.getElementById('astroStats');
+      const astroFootnote = document.getElementById('astroFootnote');
+
+      function renderAstro(mode) {
+        const data = CONFIG.astro[mode];
+        astroBadge.textContent = data.badge;
+        astroSvgWrap.innerHTML = data.svg;
+        astroText.textContent = data.text;
+        astroStats.innerHTML = data.stats.map(function (s) {
+          return '<div class="astro-tile">' +
+            (data.hasStars ? '<span class="astro-star">*</span>' : '') +
+            '<div class="astro-tile-label">' + s.label + '</div>' +
+            '<div class="astro-tile-val">' + s.val + '</div>' +
+          '</div>';
+        }).join('');
+        astroFootnote.classList.toggle('hidden', !data.hasStars);
+      }
+      renderAstro('astrology');
+
+      document.querySelectorAll('[data-astro]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-astro]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderAstro(btn.dataset.astro);
+          playTone(btn.dataset.astro === 'astrology' ? 600 : 480, 0.06, 'triangle');
+          haptic('light');
+        });
+      });
+
+      /* =====================================================================
+         СЛАЙД 6: ВЫБОР ВАЙБА (10 ПУНКТОВ + ВЫХОД ЗА ЛИМИТ 3+)
+         ===================================================================== */
+      const vibeGrid = document.getElementById('vibeGrid');
+      const vibeCounter = document.getElementById('vibeCounter');
+
+      function updateVibeCounter() {
+        const n = state.vibes.length;
+        if (n <= 3) {
+          vibeCounter.textContent = 'Выбрано: ' + n + ' из 3';
+          vibeCounter.classList.remove('overflow');
+          if (state.overflowAcknowledged) {
+            state.overflowAcknowledged = false;
+            saveState();
+          }
+        } else {
+          vibeCounter.textContent = 'Выбрано: ' + n + ' из 3 - ого, кто-то вышел за лимит!';
+          vibeCounter.classList.add('overflow');
+        }
+      }
+
+      CONFIG.vibes.forEach(function (label) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'vibe-chip' + (state.vibes.includes(label) ? ' active' : '');
+        chip.textContent = label;
+        chip.addEventListener('click', function () {
+          const idx = state.vibes.indexOf(label);
+          if (idx >= 0) {
+            state.vibes.splice(idx, 1);
+            chip.classList.remove('active');
+            playTone(440, 0.045);
+          } else {
+            state.vibes.push(label);
+            chip.classList.add('active');
+            playTone(state.vibes.length > 3 ? 650 : 560, 0.055, 'triangle');
+          }
+          saveState();
+          updateVibeCounter();
+          haptic('light');
+        });
+        vibeGrid.appendChild(chip);
+      });
+      updateVibeCounter();
+
+      /* =====================================================================
+         СЛАЙД 7: 4 ПОЖЕЛАНИЯ
+         ===================================================================== */
+      const wishesList = document.getElementById('wishesList');
+      CONFIG.wishes.forEach(function (w) {
+        const card = document.createElement('div');
+        card.className = 'wish-item';
+        card.innerHTML =
+          '<div class="wish-item-title">' + w.title + '</div>' +
+          '<div class="wish-item-text">' + w.text + '</div>';
+        wishesList.appendChild(card);
+      });
+
+      /* =====================================================================
+         СЛАЙД 8: ФИНАЛ, ВЕРДИКТ, ОБЪЯТИЯ, ОТВЕТ В TELEGRAM
+         ===================================================================== */
+      const verdictRow = document.getElementById('verdictRow');
+      CONFIG.verdicts.forEach(function (v) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'verdict-btn' + (state.verdict === v ? ' selected' : '');
+        btn.textContent = v;
+        btn.addEventListener('click', function () {
+          verdictRow.querySelectorAll('.verdict-btn').forEach(function (b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          state.verdict = v;
+          saveState();
+          playTone(620, 0.06, 'triangle');
+          haptic('light');
+        });
+        verdictRow.appendChild(btn);
+      });
+
+      const hugCountEl = document.getElementById('hugCount');
+      hugCountEl.textContent = String(state.hugs);
+
+      document.getElementById('hugBtn').addEventListener('click', function (e) {
+        state.hugs += 1;
+        saveState();
+        hugCountEl.textContent = String(state.hugs);
+        const r = e.currentTarget.getBoundingClientRect();
+        spawnConfetti(r.left + r.width / 2, r.top, 18);
+        playTone(560, 0.06, 'triangle');
+        haptic('light');
+      });
+
+      document.getElementById('confettiBtn').addEventListener('click', function () {
+        spawnConfetti(window.innerWidth / 2, window.innerHeight * 0.42, 72);
+        playFanfare();
+        haptic('success');
+      });
+
+      function buildReplyMessage() {
+        const pct = (CONFIG.batterySteps[state.batteryIdx] || CONFIG.batterySteps[0]).pct;
+        const parts = ['Привет! Посмотрела итоги 2026 - спасибо за поздравление!'];
+        if (state.verdict) {
+          parts.push('Вердикт: ' + state.verdict + '.');
+        }
+        parts.push('Зарядила автора до ' + pct + '%, обняла ' + state.hugs + ' раз(а).');
+        if (state.vibes.length > 0) {
+          let vibeLine = 'Вайб на год: ' + state.vibes.join(', ');
+          if (state.vibes.length > 3) {
+            vibeLine += ' (да, я выбрала ' + state.vibes.length + ' из 3, потому что можно!)';
+          }
+          parts.push(vibeLine + '.');
+        }
+        return parts.join(' ');
+      }
+
+      document.getElementById('replyTgBtn').addEventListener('click', function () {
+        const url = 'https://t.me/' + CONFIG.tgUsername + '?text=' + encodeURIComponent(buildReplyMessage());
+        haptic('light');
+        try {
+          if (tg && typeof tg.openTelegramLink === 'function') {
+            tg.openTelegramLink(url);
+            return;
+          }
+        } catch (e) {}
+        window.open(url, '_blank', 'noopener');
+      });
+
+      /* =====================================================================
+         ТРАДИЦИОННЫЙ ФОРМАТ И КОПИРОВАНИЕ
+         ===================================================================== */
+      document.getElementById('openTraditionalBtn').addEventListener('click', function () {
+        letterModal.classList.add('open');
+        playTone(520, 0.05);
+        haptic('light');
+      });
+
+      document.getElementById('closeLetterModal').addEventListener('click', closeAllModals);
+      document.getElementById('closePosterModal').addEventListener('click', closeAllModals);
+
+      letterModal.addEventListener('click', function (e) {
+        if (e.target === letterModal) closeAllModals();
+      });
+      posterModal.addEventListener('click', function (e) {
+        if (e.target === posterModal) closeAllModals();
+      });
+
+      document.getElementById('copyLetterBtn').addEventListener('click', function () {
+        const ta = document.createElement('textarea');
+        ta.value = CONFIG.fullLetter;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Текст скопирован');
+          haptic('success');
+        } catch (e) {
+          showToast('Не удалось скопировать текст');
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* =====================================================================
+         ГЕНЕРАЦИЯ PNG-ПОСТЕРА (1080 x 1350)
+         ===================================================================== */
+      const posterCanvas = document.getElementById('poster-canvas');
+      const posterPreviewImg = document.getElementById('posterPreviewImg');
+      const downloadPosterLink = document.getElementById('downloadPosterLink');
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      async function buildPoster() {
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+        } catch (e) {}
+
+        const W = 1080;
+        const H = 1350;
+        posterCanvas.width = W;
+        posterCanvas.height = H;
+        const ctx = posterCanvas.getContext('2d');
+
+        // Фон
+        ctx.fillStyle = '#FAF5F0';
+        ctx.fillRect(0, 0, W, H);
+
+        // Пастельные пятна
+        function drawBlob(cx, cy, r, color) {
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+          g.addColorStop(0, color);
+          g.addColorStop(1, 'rgba(250, 245, 240, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        drawBlob(920, 150, 420, 'rgba(226, 154, 124, 0.34)');
+        drawBlob(140, 660, 390, 'rgba(142, 125, 166, 0.26)');
+        drawBlob(900, 1180, 420, 'rgba(111, 141, 119, 0.28)');
+
+        // Рамка
+        drawRoundRect(ctx, 44, 44, W - 88, H - 88, 36);
+        ctx.strokeStyle = '#EBE2D8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Шапка
+        ctx.fillStyle = '#786B63';
+        ctx.font = '700 23px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('ИТОГИ 2026 - ДЛЯ ЛЕРЫ', 90, 126);
+
+        ctx.fillStyle = '#C66D4E';
+        ctx.font = '800 62px Inter, system-ui, sans-serif';
+        ctx.fillText('С днём рождения!', 90, 206);
+
+        ctx.strokeStyle = 'rgba(198, 109, 78, 0.42)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(90, 240);
+        ctx.lineTo(290, 240);
+        ctx.stroke();
+
+        // Сетка 2x2 статистики
+        const pct = (CONFIG.batterySteps[state.batteryIdx] || CONFIG.batterySteps[0]).pct;
+        const stats = [
+          { label: 'ЗАРЯД АВТОРА', val: pct + '%' },
+          { label: 'ОТКРЫТО ГЛАВ', val: state.openedChapters.length + ' из ' + CONFIG.chapters.length },
+          { label: 'ОБЪЯТИЙ', val: String(state.hugs) },
+          { label: 'ВЕРДИКТ', val: state.verdict || 'Улыбка засчитана' }
+        ];
+        const cardW = 438;
+        const cardH = 122;
+        const gapX = 24;
+        const gapY = 20;
+
+        stats.forEach(function (item, idx) {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const x = 90 + col * (cardW + gapX);
+          const y = 276 + row * (cardH + gapY);
+
+          drawRoundRect(ctx, x, y, cardW, cardH, 22);
+          ctx.fillStyle = '#FFFDFB';
+          ctx.fill();
+          ctx.strokeStyle = '#EBE2D8';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#9B8E85';
+          ctx.font = '700 17px Inter, system-ui, sans-serif';
+          ctx.fillText(item.label, x + 26, y + 44);
+
+          ctx.fillStyle = '#2B2420';
+          ctx.font = idx === 3 ? '800 28px Inter, system-ui, sans-serif' : '800 36px Inter, system-ui, sans-serif';
+          ctx.fillText(item.val, x + 26, y + 94);
+        });
+
+        // Карточка: Вайб на год
+        const vibeBoxY = 564;
+        const vibeBoxH = 604;
+        drawRoundRect(ctx, 90, vibeBoxY, W - 180, vibeBoxH, 28);
+        ctx.fillStyle = '#FFFDFB';
+        ctx.fill();
+        ctx.strokeStyle = '#EBE2D8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#C66D4E';
+        ctx.font = '800 21px Inter, system-ui, sans-serif';
+        ctx.fillText('ВАЙБ НА ЭТОТ ГОД', 124, vibeBoxY + 52);
+
+        let startY = vibeBoxY + 86;
+        if (state.vibes.length > 3) {
+          const badgeText = 'Лимит нарушен (' + state.vibes.length + ' из 3) - но для тебя не жалко!';
+          ctx.font = '700 19px Inter, system-ui, sans-serif';
+          const bw = ctx.measureText(badgeText).width + 36;
+          drawRoundRect(ctx, 124, startY - 10, bw, 42, 21);
+          ctx.fillStyle = 'rgba(198, 109, 78, 0.14)';
+          ctx.fill();
+          ctx.fillStyle = '#AA573A';
+          ctx.fillText(badgeText, 142, startY + 18);
+          startY += 56;
+        }
+
+        const chosenVibes = state.vibes.length > 0 ? state.vibes : ['Спокойный и классный год'];
+        const many = chosenVibes.length > 6;
+        const pillFontSize = many ? 19 : 22;
+        const pillH = many ? 46 : 52;
+        const rowGap = many ? 12 : 14;
+        ctx.font = '700 ' + pillFontSize + 'px Inter, system-ui, sans-serif';
+
+        let px = 124;
+        let py = startY;
+        const maxX = W - 124;
+        chosenVibes.forEach(function (v) {
+          const pw = Math.min(ctx.measureText(v).width + 38, maxX - 124);
+          if (px + pw > maxX) {
+            px = 124;
+            py += pillH + rowGap;
+          }
+          if (py + pillH <= vibeBoxY + vibeBoxH - 22) {
+            drawRoundRect(ctx, px, py, pw, pillH, pillH / 2);
+            ctx.fillStyle = 'rgba(111, 141, 119, 0.16)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(111, 141, 119, 0.42)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#4B6853';
+            ctx.fillText(v, px + 19, py + pillH * 0.65);
+          }
+          px += pw + 12;
+        });
+
+        // Подвал
+        ctx.fillStyle = '#786B63';
+        ctx.font = '700 22px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('С днюхой! Обнял-приподнял!', W / 2, 1248);
+
+        const dataUrl = posterCanvas.toDataURL('image/png');
+        posterPreviewImg.src = dataUrl;
+        downloadPosterLink.href = dataUrl;
+        posterModal.classList.add('open');
+        playFanfare();
+        haptic('success');
+      }
+
+      document.getElementById('buildPosterBtn').addEventListener('click', buildPoster);
+
+      // Старт
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
