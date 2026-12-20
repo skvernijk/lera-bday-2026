@@ -663,77 +663,160 @@
       margin-top: 12px;
     }
 
-    /* Слайд 4: Саундтрек */
-    .artists-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
+    /* Слайд 4: Генератор официальных справок */
+    .cert-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
     }
 
-    .artist-row {
+    .cert-inner {
+      border: 1.5px dashed rgba(198, 109, 78, 0.36);
+      border-radius: 15px;
+      padding: 15px 15px 13px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-head {
       display: flex;
       align-items: center;
-      gap: 11px;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 11px;
     }
 
-    .artist-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: var(--terracotta-soft);
-      color: var(--terracotta-dark);
-      font-size: 12px;
+    .cert-kicker {
+      font-size: 10.5px;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta-dark);
     }
 
-    .artist-name {
-      font-size: 14px;
+    .cert-num {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .artist-sub {
-      font-size: 12px;
       color: var(--text-muted);
+      background: var(--bg-base);
+      border: 1px solid var(--border-soft);
+      padding: 3px 9px;
+      border-radius: 99px;
     }
 
-    .genre-chips {
+    .cert-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin: 10px 0;
-    }
-
-    .chip-btn {
-      padding: 8px 12px;
-      border-radius: 99px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-white);
+      gap: 10px;
+      font-size: 12px;
       color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      margin-bottom: 12px;
     }
 
-    .chip-btn.active {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-      color: #FFFFFF;
-    }
-
-    .genre-comment {
-      font-size: 13px;
-      line-height: 1.5;
+    .cert-meta strong {
       color: var(--text-main);
-      background: var(--bg-base);
-      border-radius: 12px;
-      padding: 10px 12px;
-      min-height: 58px;
+      font-weight: 700;
+    }
+
+    .cert-content {
+      min-height: 114px;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .cert-content.swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .cert-title {
+      font-size: 17px;
+      line-height: 1.26;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    .cert-body {
+      font-size: 13.5px;
+      line-height: 1.54;
+      color: var(--text-muted);
+    }
+
+    .cert-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(43, 36, 32, 0.11);
+    }
+
+    .cert-sign {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cert-sign-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+    }
+
+    .cert-sign-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .cert-stamp-wrap {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      transform: rotate(-10deg);
+      transform-origin: center center;
+    }
+
+    .cert-stamp-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: scale(1.65) rotate(-24deg);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(0.92) rotate(-8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-10deg);
+      }
+    }
+
+    .cert-stamp-wrap.slam {
+      animation: stampSlam 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cert-actions {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
     }
 
     /* Слайд 5: Астрология / Астрономия */
@@ -864,6 +947,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-top: 6px;
     }
 
     .wish-item {
@@ -1238,7 +1322,7 @@
             </h1>
 
             <p class="slide-sub">
-              Небольшой личный выпуск про твой 2026 год - яркие главы, музыка, звёзды и пара добрых слов от меня.
+              Небольшой личный выпуск про твой 2026 год - яркие главы, официальные справки, звёзды и пара добрых слов от меня.
             </p>
 
             <div class="pills-row no-select">
@@ -1290,24 +1374,95 @@
           </div>
         </section>
 
-        <!-- СЛАЙД 4: Саундтрек года -->
+        <!-- СЛАЙД 4: Генератор официальных справок и отмазок -->
         <section class="slide" data-index="3">
           <div class="slide-scroll">
-            <h2 class="slide-title">Твой саундтрек года</h2>
-            <p class="slide-sub">Официальные итоги плейлиста 2026</p>
+            <h2 class="slide-title">Официальные справки</h2>
+            <p class="slide-sub">Разрешения и отмазки на весь год и на все случаи жизни</p>
 
-            <div class="card" style="margin-bottom: 12px;">
-              <div style="font-size: 11.5px; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
-                Топ-5 исполнителей
+            <div class="cert-card">
+              <div class="cert-inner">
+                <div class="cert-head">
+                  <span class="cert-kicker">Официальная справка</span>
+                  <span class="cert-num" id="certNum">№ 2026/01</span>
+                </div>
+
+                <div class="cert-meta">
+                  <span>Выдана: <strong>Лере</strong></span>
+                  <span>Срок: <strong>бессрочно</strong></span>
+                </div>
+
+                <div class="cert-content" id="certContent">
+                  <div class="cert-title" id="certTitle"></div>
+                  <div class="cert-body" id="certBody"></div>
+                </div>
+
+                <div class="cert-bottom">
+                  <div class="cert-sign">
+                    <span class="cert-sign-label">Выдано органом</span>
+                    <span class="cert-sign-val">Отдел Жабок • 2026</span>
+                  </div>
+
+                  <!-- Круглая SVG-печать с ровным текстом строго по центру между кольцами -->
+                  <div class="cert-stamp-wrap no-select" id="certStamp" aria-hidden="true">
+                    <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <!-- Верхняя дуга по часовой стрелке: baseline r=58.35, верх букв ~65.65 (центр полосы 62) -->
+                        <path id="stampTopArc" d="M 31.65,90 A 58.35,58.35 0 1,1 148.35,90" />
+                        <!-- Нижняя дуга против часовой стрелки: baseline r=65.65, верх букв ~58.35 (читается слева направо) -->
+                        <path id="stampBotArc" d="M 24.35,90 A 65.65,65.65 0 1,0 155.65,90" />
+                      </defs>
+
+                      <!-- Внешнее пунктирное кольцо -->
+                      <circle cx="90" cy="90" r="83" fill="none" stroke="#6F8D77" stroke-width="3.2" stroke-dasharray="5.2 4.6" opacity="0.88" />
+                      <!-- Внешнее сплошное кольцо -->
+                      <circle cx="90" cy="90" r="76" fill="none" stroke="#6F8D77" stroke-width="2.2" opacity="0.92" />
+                      <!-- Внутреннее терракотовое кольцо -->
+                      <circle cx="90" cy="90" r="48" fill="none" stroke="#C66D4E" stroke-width="2.2" opacity="0.9" />
+
+                      <!-- Верхняя надпись -->
+                      <text fill="#4B6853" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="0.45">
+                        <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">ОДОБРЕНО • ОТДЕЛ ЖАБОК</textPath>
+                      </text>
+
+                      <!-- Нижняя надпись (читается слева направо, тот же угловой размах) -->
+                      <text fill="#4B6853" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="1.2">
+                        <textPath href="#stampBotArc" startOffset="50%" text-anchor="middle">С ДНЁМ РОЖДЕНИЯ • 2026</textPath>
+                      </text>
+
+                      <!-- Звёздочки-разделители на 9 и 3 часах (r=62) -->
+                      <text x="28" y="90" fill="#4B6853" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" dominant-baseline="central">★</text>
+                      <text x="152" y="90" fill="#4B6853" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" dominant-baseline="central">★</text>
+
+                      <!-- Милая жабка в праздничном колпаке в центре -->
+                      <g transform="translate(90, 95)">
+                        <polygon points="0,-39 -12,-14 12,-14" fill="#C66D4E" />
+                        <circle cx="0" cy="-40" r="4" fill="#D98A6C" />
+                        <circle cx="-13" cy="-9" r="8.5" fill="#6F8D77" />
+                        <circle cx="13" cy="-9" r="8.5" fill="#6F8D77" />
+                        <ellipse cx="0" cy="4" rx="23" ry="17" fill="#6F8D77" />
+                        <circle cx="-12.5" cy="-9" r="4.8" fill="#FFFFFF" />
+                        <circle cx="12.5" cy="-9" r="4.8" fill="#FFFFFF" />
+                        <circle cx="-12.5" cy="-9" r="2.5" fill="#2B2420" />
+                        <circle cx="12.5" cy="-9" r="2.5" fill="#2B2420" />
+                        <circle cx="-13.4" cy="-10" r="0.9" fill="#FFFFFF" />
+                        <circle cx="11.6" cy="-10" r="0.9" fill="#FFFFFF" />
+                        <circle cx="-15.5" cy="4.5" r="4.2" fill="#E39B7E" opacity="0.9" />
+                        <circle cx="15.5" cy="4.5" r="4.2" fill="#E39B7E" opacity="0.9" />
+                        <path d="M -9,5 Q 0,13 9,5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+                      </g>
+                    </svg>
+                  </div>
+                </div>
               </div>
-              <div class="artists-list" id="artistsList"></div>
             </div>
 
-            <div class="card">
-              <div style="font-size: 13.5px; font-weight: 700; color: var(--text-main);">Жанровые качели</div>
-              <div class="genre-chips no-select" id="genreChips"></div>
-              <div class="genre-comment" id="genreComment"></div>
+            <div class="cert-actions no-select">
+              <button class="btn btn-primary btn-sm" id="nextCertBtn" type="button">Выписать другую</button>
+              <button class="btn btn-soft btn-sm" id="copyCertBtn" type="button">Скопировать</button>
             </div>
+
+            <div class="counter-foot no-select" id="certCounter">Справка 1 из 12</div>
           </div>
         </section>
 
@@ -1346,12 +1501,10 @@
           </div>
         </section>
 
-        <!-- СЛАЙД 7: Главное пожелание -->
+        <!-- СЛАЙД 7: Главные пожелания -->
         <section class="slide" data-index="6">
           <div class="slide-scroll">
-            <h2 class="slide-title">Главное пожелание</h2>
-            <p class="slide-sub">Без пафоса и длинных лекций - только самое важное</p>
-
+            <h2 class="slide-title">Главные пожелания</h2>
             <div class="wishes-list" id="wishesList"></div>
             <div class="wish-closing-card">С днюхой! Обнял-приподнял! И всего тебе самого офигительного!</div>
           </div>
@@ -1545,20 +1698,55 @@
           }
         ],
 
-        artists: [
-          { num: 1, name: 'JENNIE', sub: 'Ruby' },
-          { num: 2, name: 'BTS', sub: 'ARIRANG' },
-          { num: 3, name: 'Arctic Monkeys', sub: 'AM' },
-          { num: 4, name: 'Taylor Swift и Jung Kook', sub: 'GOLDEN' },
-          { num: 5, name: 'Ludovico Einaudi', sub: 'современная классика' }
-        ],
-
-        genres: [
-          { name: 'K-Pop', text: 'Главный двигатель года: от сольной JENNIE и Jung Kook до громких концертных хитов BTS.' },
-          { name: 'Дэнс-поп', text: 'Идеальный режим для сборов, прогулок по городу и ощущения, что ты главная героиня.' },
-          { name: 'Инди', text: 'Вайб Arctic Monkeys для вечерних мыслей, красивых закатов и стильной задумчивости.' },
-          { name: 'Современная классика', text: 'Ludovico Einaudi - когда хочется замедлиться, выпить кофе и красиво помолчать.' },
-          { name: 'Бразильский фонк', text: 'Неожиданный поворот после неоклассики - но именно такие контрасты делают плейлист живым.' }
+        certificates: [
+          {
+            title: 'Освобождение от продуктивности',
+            body: 'Предъявительнице разрешается легально тупить под пледом и пересматривать «Гарри Поттера», не изображая из себя продуктивного взрослого.'
+          },
+          {
+            title: 'Кофейная неприкосновенность',
+            body: 'Срочное предписание: немедленно выдать вкусный кофе и право на неспешную прогулку. Все дела на это время ставятся на паузу.'
+          },
+          {
+            title: 'Шоппинг-индульгенция',
+            body: 'Настоящим подтверждается: та самая вещь является жизненно необходимой терапией. Любые угрызения совести официально аннулированы.'
+          },
+          {
+            title: 'Защита от превозмогания',
+            body: 'Любые попытки заставить Леру выжимать из себя силы на чистом упрямстве признаются недействительными. Разрешён только комфортный темп.'
+          },
+          {
+            title: 'Спецпропуск в Токио',
+            body: 'Выдан высший приоритет на удачные даты, лёгкую визу и билеты на концерт BTS в Японии. Обжалованию не подлежит.'
+          },
+          {
+            title: 'Внеплановый совет с ИИ',
+            body: 'Владелица справки имеет право поставить реальность на мьют и уйти в наушники обсуждать жизнь с ChatGPT.'
+          },
+          {
+            title: 'Астрологический иммунитет',
+            body: 'Влияние всех ретроградных планет на этот год отменено. (Наверное. Выдавший справку в этом всё ещё ни черта не понимает.)'
+          },
+          {
+            title: 'Лицензия на приятные глупости',
+            body: 'Одобрено на высшем уровне: разрешается делать спонтанные весёлые штуки просто потому, что хочется.'
+          },
+          {
+            title: 'Право на «Я занята, я думаю»',
+            body: 'Официальное подтверждение: смотреть в одну точку с чашкой кофе — это важный стратегический процесс, а не безделье. Просьба не отвлекать.'
+          },
+          {
+            title: 'Индульгенция на поздний подъём',
+            body: 'Будильники, ранние созвоны и бодрые сообщения до 10 утра признаются юридически ничтожными. Сон — приоритет государственной важности.'
+          },
+          {
+            title: 'Ордер на побег от серьёзности',
+            body: 'Предъявительница имеет полное право в любой момент свернуть обсуждение рабочих задач и перевести тему на путешествия, концерты или жабок.'
+          },
+          {
+            title: 'Лицензия на эмоциональный детокс',
+            body: 'Разрешается не отвечать в чатах, пока не вернётся ресурс. Режим энергосбережения включён на законных основаниях и не требует оправданий.'
+          }
         ],
 
         astro: {
@@ -1615,6 +1803,10 @@
           {
             title: 'Больше радости',
             text: 'Поменьше поводов превозмогать, побольше вкусного кофе, приятных глупостей и дней, когда просто хорошо.'
+          },
+          {
+            title: 'Безлимитного ChatGPT',
+            text: 'Чтобы подписка не кончалась, а лимиты никогда не обрывали разговор на самом интересном месте (хотя ради эксперимента можешь как-нибудь затестить и Gemini — вдруг тоже зайдёт).'
           }
         ],
 
@@ -1655,11 +1847,12 @@
       /* =====================================================================
          СОСТОЯНИЕ И LOCALSTORAGE
          ===================================================================== */
-      const STORAGE_KEY = 'lera_wrapped_2026_state_v5';
+      const STORAGE_KEY = 'lera_wrapped_2026_state_v6';
       function getDefaultState() {
         return {
           batteryIdx: 0,
           openedChapters: [],
+          certIdx: 0,
           vibes: [],
           verdict: '',
           hugs: 0,
@@ -1675,6 +1868,7 @@
             return {
               batteryIdx: Math.min(CONFIG.batterySteps.length - 1, Math.max(0, Number(p.batteryIdx) || 0)),
               openedChapters: Array.isArray(p.openedChapters) ? p.openedChapters : [],
+              certIdx: Math.min(CONFIG.certificates.length - 1, Math.max(0, Number(p.certIdx) || 0)),
               vibes: Array.isArray(p.vibes) ? p.vibes : [],
               verdict: typeof p.verdict === 'string' ? p.verdict : '',
               hugs: Number(p.hugs) || 0,
@@ -1732,6 +1926,26 @@
         } catch (e) {}
       }
 
+      function playStampSound() {
+        if (!soundEnabled) return;
+        try {
+          ensureAudioCtx();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(68, now + 0.09);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch (e) {}
+      }
+
       function playWarnSound() {
         if (!soundEnabled) return;
         playTone(320, 0.08, 'triangle');
@@ -1746,7 +1960,7 @@
       }
 
       /* =====================================================================
-         ТОСТ-УВЕДОМЛЕНИЯ
+         ТОСТ-УВЕДОМЛЕНИЯ И КОПИРОВАНИЕ ТЕКСТА
          ===================================================================== */
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
@@ -1757,6 +1971,36 @@
         toastTimer = setTimeout(function () {
           toastEl.classList.remove('show');
         }, duration || 2800);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg || 'Скопировано');
+            haptic('success');
+          }).catch(function () {
+            fallbackCopyText(text, successMsg);
+          });
+        } else {
+          fallbackCopyText(text, successMsg);
+        }
+      }
+
+      function fallbackCopyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Скопировано');
+          haptic('success');
+        } catch (e) {
+          showToast('Не удалось скопировать текст');
+        }
+        document.body.removeChild(ta);
       }
 
       /* =====================================================================
@@ -1878,7 +2122,6 @@
         let canDrag = false;
 
         sheet.addEventListener('pointerdown', function (e) {
-          // Игнорируем правую кнопку мыши (чтобы работал контекстный клик по картинке)
           if (e.pointerType === 'mouse' && e.button !== 0) return;
           if (e.target.closest('button, a, input, textarea')) return;
 
@@ -2326,39 +2569,70 @@
       updateChaptersCounter();
 
       /* =====================================================================
-         СЛАЙД 4: САУНДТРЕК ГОДА
+         СЛАЙД 4: ГЕНЕРАТОР ОФИЦИАЛЬНЫХ СПРАВОК (12 ШТУК)
          ===================================================================== */
-      const artistsList = document.getElementById('artistsList');
-      CONFIG.artists.forEach(function (a) {
-        const row = document.createElement('div');
-        row.className = 'artist-row';
-        row.innerHTML =
-          '<span class="artist-num">' + a.num + '</span>' +
-          '<div>' +
-            '<div class="artist-name">' + a.name + '</div>' +
-            '<div class="artist-sub">' + a.sub + '</div>' +
-          '</div>';
-        artistsList.appendChild(row);
+      const certNumEl = document.getElementById('certNum');
+      const certTitleEl = document.getElementById('certTitle');
+      const certBodyEl = document.getElementById('certBody');
+      const certContentEl = document.getElementById('certContent');
+      const certStampEl = document.getElementById('certStamp');
+      const certCounterEl = document.getElementById('certCounter');
+      let certSwapTimer = null;
+
+      function padTwo(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function renderCertificate(animate) {
+        const total = CONFIG.certificates.length;
+        const idx = Math.min(total - 1, Math.max(0, state.certIdx));
+        const item = CONFIG.certificates[idx];
+        const numLabel = '№ ' + CONFIG.year + '/' + padTwo(idx + 1);
+
+        if (!animate) {
+          certNumEl.textContent = numLabel;
+          certTitleEl.textContent = item.title;
+          certBodyEl.textContent = item.body;
+          certCounterEl.textContent = 'Справка ' + (idx + 1) + ' из ' + total;
+          return;
+        }
+
+        clearTimeout(certSwapTimer);
+        certContentEl.classList.add('swapping');
+
+        certSwapTimer = setTimeout(function () {
+          certNumEl.textContent = numLabel;
+          certTitleEl.textContent = item.title;
+          certBodyEl.textContent = item.body;
+          certCounterEl.textContent = 'Справка ' + (idx + 1) + ' из ' + total;
+          certContentEl.classList.remove('swapping');
+
+          certStampEl.classList.remove('slam');
+          void certStampEl.offsetWidth;
+          certStampEl.classList.add('slam');
+
+          playStampSound();
+          haptic('medium');
+        }, 120);
+      }
+      renderCertificate(false);
+
+      document.getElementById('nextCertBtn').addEventListener('click', function () {
+        state.certIdx = (state.certIdx + 1) % CONFIG.certificates.length;
+        saveState();
+        renderCertificate(true);
       });
 
-      const genreChips = document.getElementById('genreChips');
-      const genreComment = document.getElementById('genreComment');
-
-      CONFIG.genres.forEach(function (g, idx) {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'chip-btn' + (idx === 0 ? ' active' : '');
-        chip.textContent = g.name;
-        chip.addEventListener('click', function () {
-          genreChips.querySelectorAll('.chip-btn').forEach(function (b) { b.classList.remove('active'); });
-          chip.classList.add('active');
-          genreComment.textContent = g.text;
-          playTone(500 + idx * 45, 0.05, 'triangle');
-          haptic('light');
-        });
-        genreChips.appendChild(chip);
+      document.getElementById('copyCertBtn').addEventListener('click', function () {
+        const idx = Math.min(CONFIG.certificates.length - 1, Math.max(0, state.certIdx));
+        const item = CONFIG.certificates[idx];
+        const formatted =
+          'Официальная справка № ' + CONFIG.year + '/' + padTwo(idx + 1) + ' (выдана: ' + CONFIG.name + ')\n' +
+          '«' + item.title + '»\n' +
+          item.body + '\n' +
+          '— Одобрено Отделом Жабок 🐸';
+        copyTextToClipboard(formatted, 'Справка скопирована!');
       });
-      genreComment.textContent = CONFIG.genres[0].text;
 
       /* =====================================================================
          СЛАЙД 5: АСТРОЛОГИЯ (СЛЕВА, ПО УМОЛЧАНИЮ) / АСТРОНОМИЯ (СПРАВА)
@@ -2441,7 +2715,7 @@
       updateVibeCounter();
 
       /* =====================================================================
-         СЛАЙД 7: 4 ПОЖЕЛАНИЯ
+         СЛАЙД 7: 5 ГЛАВНЫХ ПОЖЕЛАНИЙ
          ===================================================================== */
       const wishesList = document.getElementById('wishesList');
       CONFIG.wishes.forEach(function (w) {
@@ -2528,20 +2802,7 @@
         openModalFromTemplate('tpl-letter', function (ov) {
           ov.querySelector('#letterModalBody').textContent = CONFIG.fullLetter;
           ov.querySelector('#copyLetterBtn').addEventListener('click', function () {
-            const ta = document.createElement('textarea');
-            ta.value = CONFIG.fullLetter;
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-              document.execCommand('copy');
-              showToast('Текст скопирован');
-              haptic('success');
-            } catch (e) {
-              showToast('Не удалось скопировать текст');
-            }
-            document.body.removeChild(ta);
+            copyTextToClipboard(CONFIG.fullLetter, 'Текст скопирован');
           });
         });
         playTone(520, 0.05);
@@ -2556,6 +2817,7 @@
         const fresh = getDefaultState();
         state.batteryIdx = fresh.batteryIdx;
         state.openedChapters = fresh.openedChapters;
+        state.certIdx = fresh.certIdx;
         state.vibes = fresh.vibes;
         state.verdict = fresh.verdict;
         state.hugs = fresh.hugs;
@@ -2570,6 +2832,14 @@
           card.classList.remove('opened', 'expanded');
         });
         updateChaptersCounter();
+
+        certStampEl.classList.remove('slam');
+        renderCertificate(false);
+
+        document.querySelectorAll('[data-astro]').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.astro === 'astrology');
+        });
+        renderAstro('astrology');
 
         vibeGrid.querySelectorAll('.vibe-chip').forEach(function (chip) {
           chip.classList.remove('active');
